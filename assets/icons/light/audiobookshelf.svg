@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -10 120 124" width="120" height="124">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A87C3D"/><stop offset="1" stop-color="#845919"/></linearGradient>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="58"><stop offset="0" stop-color="#B8822F"/><stop offset="1" stop-color="#8A5A16"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+    <!-- Reason: neumorphic pair, light from top-left and shade to bottom-right, lifts the clay off the page -->
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="-4" dy="-4" stdDeviation="4" flood-color="#fff" flood-opacity=".95"/>
+      <feDropShadow dx="5" dy="8" stdDeviation="6" flood-color="#6B5A3A" flood-opacity=".28"/>
+    </filter>
+    <filter id="emboss" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="1.6" stdDeviation="1" flood-color="#000" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <g filter="url(#lift)"><rect x="8" y="6" width="80" height="80" rx="26" fill="url(#tile)"/></g>
+  <rect x="9" y="7" width="78" height="78" rx="25" fill="none" stroke="url(#rim)" stroke-width="2"/>
+  <g filter="url(#emboss)" transform="translate(21 19) scale(.84)"><svg x="-4" y="-4" width="72" height="72" viewBox="1.15171 -13.8483 508.697 508.697" xmlns:xlink="http://www.w3.org/1999/xlink"><linearGradient id="l-SVGI5k9oeBe" x1="255.5" x2="255.5" y1="991.4" y2="496.6" gradientTransform="matrix(1 0 0 -1 0 1000)" gradientUnits="userSpaceOnUse"><stop offset=".32" stop-color="#cd9d49"/><stop offset=".99" stop-color="#875d27"/></linearGradient><path fill="#F7F2E8" d="M416.2 237.6c-2-1.7-5.1-4.1-9.4-7v-32.8c0-83.6-67.7-151.3-151.3-151.3s-151.3 67.7-151.3 151.3v32.8c-4.2 2.9-7.3 5.4-9.4 7c-1.7 1.4-2.7 3.5-2.7 5.8v39.3c0 2.2 1 4.3 2.7 5.8c4.7 3.9 15.4 12 32.1 20.4v3.8c0 10.3 6.6 18.6 14.8 18.6s14.8-8.4 14.8-18.6v-94.2c0-10.3-6.6-18.6-14.8-18.6c-7.9 0-14.3 7.7-14.8 17.3v-19.4c0-71 57.6-128.6 128.6-128.6c71.1 0 128.6 57.6 128.6 128.6v19.4c-.5-9.7-7-17.3-14.8-17.3c-8.2 0-14.8 8.4-14.8 18.6v94.2c0 10.3 6.6 18.6 14.8 18.6s14.8-8.4 14.8-18.6v-3.8c16.7-8.4 27.4-16.5 32.1-20.4c1.7-1.4 2.7-3.6 2.7-5.8v-39.3c-.1-2.3-1-4.4-2.7-5.8M202.7 401.3c9.9 0 17.9-8 17.9-17.9V182.8c0-9.9-8-17.9-17.9-17.9h-18.5c-9.9 0-17.9 8-17.9 17.9v200.6c0 9.9 8 17.9 17.9 17.9zM173.1 213h40.8v4.3h-40.8zM264.7 401.3c9.9 0 17.9-8 17.9-17.9V182.8c0-9.9-8-17.9-17.9-17.9h-18.5c-9.9 0-17.9 8-17.9 17.9v200.6c0 9.9 8 17.9 17.9 17.9zM235.1 213h40.8v4.3h-40.8zM326.8 401.3c9.9 0 17.9-8 17.9-17.9V182.8c0-9.9-8-17.9-17.9-17.9h-18.5c-9.9 0-17.9 8-17.9 17.9v200.6c0 9.9 8 17.9 17.9 17.9zM297.1 213h40.8v4.3h-40.8zM135.4 407.5h240.2c7.4 0 13.5 6 13.5 13.5c0 7.4-6 13.5-13.5 13.5H135.4c-7.4 0-13.5-6-13.5-13.5s6-13.5 13.5-13.5"/></svg></g>
+</svg>
