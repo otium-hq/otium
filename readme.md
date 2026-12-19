@@ -33,7 +33,6 @@ rectangle agents
 rectangle openclaw_designer
 rectangle wger 
 rectangle epub_audiobook 
-rectangle body_ble
 
 rectangle phone_apps #line.dashed {
     rectangle tv_launcher
@@ -64,7 +63,6 @@ model_router -d- agents
 agents -d- openclaw_designer
 agents -d- wger
 agents -d- epub_audiobook
-agents -d- body_ble
 rom -d- phone_apps
 ```
 
@@ -333,7 +331,6 @@ synapse -> user: notify
 - `dotfiles` 🐚 — laptop
 - `agents` 🦞 — OpenClaw agent workspaces + skills
 - `openclaw-designer` 🖌️ — design agent for Open Design
-- `body-ble` 📡 — ESPHome: scale + blood-pressure cuff
 - `tv-launcher`, `watch`, `setup`, `openclaw-android` 🤖 — phone apps built on `rom`
 - `pay-server`, `pay-client` 💳 — pay path
 
@@ -344,4 +341,9 @@ synapse -> user: notify
 - `epub-audiobook` — epub to audiobook
 - `catima` — loyalty cards, plus the pay wallet
 - `openclaw-android` — assume we maintain it; pull request upstream
+
+### Temporary forks: upstream PR pending
+
+- `wger-react` — wger's web UI: body composition metric types
+- `openscale-sync` — phone sends every scale reading to wger, not just weight; tested on a Renpho MorphoScan Nova
 
