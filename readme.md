@@ -1,5 +1,7 @@
 # OTIUM 🏛️
 
+![](https://img.shields.io/gitlab/pipeline-status/otium-hq/otium?branch=main&logo=gitlab)
+
 ## About
 
 *Live leisurely.*
