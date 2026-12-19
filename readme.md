@@ -345,5 +345,5 @@ synapse -> user: notify
 ### Temporary forks: upstream PR pending
 
 - `wger-react` — wger's web UI: body composition metric types
-- `openscale-sync` — phone sends every scale reading to wger, not just weight; tested on a Renpho MorphoScan Nova
+- `openscale-sync` — goal: the phone sends every scale reading to wger, not just weight
 
