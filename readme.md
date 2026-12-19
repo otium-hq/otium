@@ -1,20 +1,74 @@
 # OTIUM 🏛️
 
+> The agent never has a conflict of interest: the whole ecosystem works on behalf of the user.
+
 ## About
 
 *Live leisurely.*
 
-A self-hosted, open-source lifestyle ecosystem with one AI brain, built on OpenClaw 🦞. It runs on
-local models and handles home, health, media and adulting through five agents: Mercury (assistant), Janus (front desk),
+A self-hosted, open-source lifestyle ecosystem with one AI brain, built on OpenClaw 🦞. It routes work
+between local and paid models and handles home, health, media and adulting through five agents: Mercury (assistant), Janus (front desk),
 Minerva (mind), Atlas (body) and Vulcan (engineer). 
 
 
 ## Decisions
 
-- [System ADR](system_adr.md): Doesnt exist yet
+- [System ADR](system_adr.md)
 
 # Diagrams
-## Implemntation Graph
+## Implementation Graph 🕸️
+
+```plantuml
+rectangle templates
+
+rectangle brand
+rectangle iso
+rectangle model_router
+rectangle platform
+
+rectangle dotfiles
+rectangle rom
+rectangle launcher3 
+rectangle agents
+rectangle openclaw_designer
+rectangle wger 
+rectangle epub_audiobook 
+rectangle body_ble
+
+rectangle phone_apps #line.dashed {
+    rectangle tv_launcher
+    rectangle watch
+    rectangle setup
+    rectangle openclaw_android
+}
+
+rectangle pay_path #line.dashed {
+    rectangle pay_server
+    rectangle pay_client
+    rectangle emvpt
+    rectangle catima 
+}
+
+cloud temporary_forks
+
+templates -d- brand
+templates -d- iso
+templates -d- model_router
+templates -d- platform
+templates -d- pay_path
+brand -d- dotfiles
+brand -d- rom
+launcher3 -d- rom
+iso -d- agents
+model_router -d- agents
+agents -d- openclaw_designer
+agents -d- wger
+agents -d- epub_audiobook
+agents -d- body_ble
+rom -d- phone_apps
+```
+
+> gray = hard fork we maintain · top is built first · each repo needs the ones above it
 
 ## Deployment 🚀
 
@@ -34,12 +88,12 @@ rectangle framework_homelab #line.dashed {
       rectangle speech
       collections media
       collections acquire
-      rectangle wger
       rectangle open_wearables
       database garage
       collections life
       rectangle matter_server
       rectangle pay_server
+      rectangle wger
     }
     rectangle platform {
       collections fdroid
@@ -54,7 +108,6 @@ rectangle dgx_spark #line.dashed {
 rectangle pi_zero #line.dashed {
     rectangle snapclient
 }
-
 rectangle framework_laptop #line.dashed {
     rectangle laptop_node
 }
@@ -115,6 +168,79 @@ frontdesk -u- assistant: call report
 > plugin: voice-call (inbound calls → frontdesk, no tools)
 
 ## Sequence
+
+### Onboarding: order and first boot 🧭
+
+```plantuml
+actor user
+participant order_form
+participant us
+participant namecheap
+participant router
+
+== order ==
+user -> order_form: search for a name
+order_form -> namecheap: api: available? price?
+namecheap --> order_form: yes, $__
+user -> order_form: pick hardware + that name, pay once
+order_form -> us: new order
+us -> namecheap: api: make their account (their real details)
+us -> namecheap: api: buy the name
+us -> namecheap: browser agent: DDNS on, read the password
+us -> router: script: set up the box (name + DDNS password)
+us -> user: manual: ship
+namecheap -> user: api: reset link, set your password, accept the terms
+
+== first boot ==
+user -> router: plug in, power on
+router -> namecheap: here is my address (DDNS)
+namecheap --> router: updated, the name is live
+```
+
+> the router repeats the address update whenever the address changes
+
+### Onboarding: interviews, then the daily loop 🎙️
+
+```plantuml
+actor user
+participant assistant
+participant mind
+participant body
+database your_data
+
+== assistant: chore handover ==
+assistant -> user: what should I take over?
+user --> assistant: chores, accounts, details
+assistant -> your_data: save prompt + memory + vault
+
+== mind ==
+mind -> assistant: read the basics
+mind -> user: your framework, or build one
+user --> mind: answers
+mind -> your_data: save prompt + memory
+
+== body ==
+body -> assistant: read the basics
+body -> user: values, goals, beliefs/framework
+user --> body: answers
+body -> your_data: save prompt + memory
+
+== every day after: something needs doing ==
+assistant -> your_data: read goals, prompt, memory
+alt obvious course
+    assistant -> your_data: do it, log it
+    assistant -> user: briefing: what I handled
+else not obvious
+    assistant -> user: here is the choice, my take
+    user -> assistant: questions, thoughts
+    assistant -> user: options, trade-offs
+    user -> assistant: decision
+    assistant -> your_data: do it, log it, note why you chose
+end
+```
+
+> open: where your_data lives · open: what the mind coach does in a crisis <br>
+> what you choose makes more things obvious over time
 
 ### Movie Night 🍿
 
@@ -201,4 +327,24 @@ synapse -> user: notify
 # Project Structure
 
 ## Repositories 📦
-TBD
+
+- `brand` 🎨 — shared look: logo, avatars, icons, fonts, wallpapers, season palettes
+- `iso` 💿 — the home server appliance
+- `model-router` 🧭 — picks the model, logs every attempt
+- `platform` 🏗️ — our build and release servers
+- `rom` 📱 — Otium mobile OS:  LineageOS + microG fork
+- `dotfiles` 🐚 — laptop
+- `agents` 🦞 — OpenClaw agent workspaces + skills
+- `openclaw-designer` 🖌️ — design agent for Open Design
+- `body-ble` 📡 — ESPHome: scale + blood-pressure cuff
+- `tv-launcher`, `watch`, `setup`, `openclaw-android` 🤖 — phone apps built on `rom`
+- `pay-server`, `pay-client` 💳 — pay path
+
+### Hard forks we maintain
+
+- `launcher3` — LineageOS launcher
+- `wger` — workout and body metrics
+- `epub-audiobook` — epub to audiobook
+- `catima` — loyalty cards, plus the pay wallet
+- `openclaw-android` — assume we maintain it; pull request upstream
+
