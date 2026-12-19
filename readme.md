@@ -1,7 +1,5 @@
 # OTIUM 🏛️
 
-> The agent never has a conflict of interest: the whole ecosystem works on behalf of the user.
-
 ## About
 
 *Live leisurely.*
@@ -94,9 +92,6 @@ rectangle framework_homelab #line.dashed {
       rectangle matter_server
       rectangle pay_server
       rectangle wger
-    }
-    rectangle platform {
-      collections fdroid
     }
 }
 
