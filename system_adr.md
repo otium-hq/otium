@@ -82,8 +82,8 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* A wearables aggregator (connects other vendors' devices, which we don't support). Our own store on FHIR (rebuilds wger's exercises, plans and food).
 *Reopen if.* We support other vendors' wearables.
 
-### §13. Both home servers run NixOS, from one flake; Ansible goes
+### §13. The home server runs NixOS, from one flake; Ansible goes. The DGX Spark stays on DGX OS
 
-*Why.* The appliance has to be plug and play: atomic updates and one-step rollback for owners who never open a shell. One config system for both boxes.
-*Rejected.* Debian with Ansible (no rollback, drifts). An image-based OS like Fedora CoreOS (also a rewrite, fewer ready-made service modules). Nix next to Ansible (two config systems).
-*Reopen if.* NixOS on the DGX Spark breaks driver or CUDA updates: its support is community-run, not NVIDIA's.
+*Why.* The appliance has to be plug and play: atomic updates and one-step rollback for owners who never open a shell. NVIDIA tunes DGX OS for the Spark, so we leave it alone.
+*Rejected.* Debian with Ansible (no rollback, drifts). An image-based OS like Fedora CoreOS (also a rewrite, fewer ready-made service modules). Nix next to Ansible (two config systems). NixOS on the Spark (community-run support, loses NVIDIA's tuning).
+*Reopen if.* NixOS can't run a service we need.
