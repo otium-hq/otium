@@ -13,6 +13,7 @@ Minerva (mind), Atlas (body) and Vulcan (engineer).
 
 ## Decisions
 
+- [Features](features.md)
 - [System ADR](system_adr.md)
 
 # Diagrams
