@@ -101,7 +101,6 @@ rectangle framework_homelab #line.dashed {
       queue snapserver
       rectangle speech
       collections media
-      collections acquire
       collections life
       rectangle matter_server
       rectangle pay_server
@@ -137,7 +136,6 @@ laptop_node -u- openclaw_gateway: wss
 phone_node -u- openclaw_gateway: wss
 caddy -- home_assistant: http
 caddy -- media: http
-caddy -- acquire: http
 caddy -- wger: http
 caddy -- life: http
 caddy -- pay_server: http
@@ -151,7 +149,6 @@ snapclient -u- snapserver: tcp
 ```
 
 > media: jellyfin, navidrome, audiobookshelf <br>
-> acquire: radarr, sonarr, lidarr, lazylibrarian, bazarr, prowlarr, sabnzbd <br>
 > life: paperless, synapse, radicale <br>
 > model_provider: deepseek, behind the redactor <br>
 > third_party_apis: plaid, twilio, privacy, pangram, private_email, bandsintown, ticketmaster
@@ -318,6 +315,48 @@ platform -> platform: a failed result halts the stage
 > platform: ota.otium.run and fdroid.otium.run <br>
 > GL.iNet and NVIDIA update their own firmware
 
+### Plugins 🧱
+
+```plantuml
+actor owner
+participant mercury
+participant home_server
+participant plugin_repo
+participant provider
+participant phone
+
+owner -> mercury: install <plugin repo>
+mercury -> plugin_repo: read the flake at a pinned commit
+plugin_repo --> mercury: its containers, skills for one agent, phone apps, accounts it needs
+mercury -> owner: what it runs and needs; full trust. install?
+owner -> mercury: yes
+mercury -> home_server: add the flake input, switch
+home_server -> home_server: pull its pinned images; each container makes its own secrets; a cert per <service>.<domain>
+home_server -> home_server: check every service, old and new
+alt a check fails
+    home_server -> home_server: roll back to the last generation
+    mercury -> owner: didn't work, rolled back, nothing changed
+end
+home_server -> home_server: its skills into that one agent's workspace
+alt the owner has the account
+    owner -> mercury: paste the login
+else
+    mercury -> provider: sign up in the owner's name, with their OK
+    provider --> mercury: login
+end
+mercury -> home_server: write the login, turn that service on
+opt it has phone apps
+    home_server -> phone: ntfy: add its F-Droid repo
+    phone -> phone: setup installs the apps and writes their sign-ins (root)
+end
+mercury -> owner: ready
+== later ==
+home_server -> plugin_repo: newer commit? (nightly)
+mercury -> owner: an update. install? (same switch, check, roll back)
+owner -> mercury: remove it
+mercury -> home_server: drop the input, switch; its data stays until the owner deletes it
+```
+
 ### Movie Night 🍿
 
 ```plantuml
@@ -329,7 +368,6 @@ participant openclaw
 participant ollama
 participant doordash
 participant jellyfin
-participant radarr
 participant music_assistant
 
 == simple command ==
@@ -347,9 +385,7 @@ home_assistant -> speech: whisper
 home_assistant -> openclaw: no intent match
 openclaw -> ollama: plan from memory (tastes)
 openclaw -> doordash: browser: order favorite thai dish
-openclaw -> jellyfin: has ong bak?
-jellyfin --> openclaw: no
-openclaw -> radarr: add ong bak
+openclaw -> jellyfin: queue ong bak
 openclaw -> home_assistant: lights warm + dim
 openclaw -> music_assistant: play thai spa (navidrome)
 openclaw -> home_assistant: reply "movie night is set"

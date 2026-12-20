@@ -38,15 +38,21 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §5. You talk to the agents in Element, over our own Synapse; engineer sessions working as a coding team use the OpenClaw app
 
-*Why.* Matrix is open, self-hosted and end-to-end encrypted, and bridges other messengers into one inbox.
+*Why.* Matrix is open, self-hosted and end-to-end encrypted, and bridges other messengers into one inbox. Openclaw app is chosen for engineering sessions as they have the best ux for inteactive coding sessions. 
 *Rejected.* Signal (no self-hosted server for bots). SMS. Our own chat app.
 *Reopen if.* The bridges stop working for the messengers people use.
 
-### §6. A hosted model does the heavy thinking, behind our redactor; unredacted only if you opt in
+### §6. A hosted model does the heavy thinking
 
 *Why.* Principle 2. Local models aren't smart enough for everything, and people will always want a smart escape hatch.
 *Rejected.* Local only (too weak today). Hosted, unredacted (breaks principle 2). Presidio as the redactor (polluted the context, slowed turns).
 *Reopen if.* Local models catch up.
+
+### §6.5  Custom redactor
+
+*Why.* We build our own redactor
+*Rejected.* Hosted, unredacted (breaks principle 2). Presidio as the redactor (polluted the context, slowed turns).
+*Reopen if.*  Someone makes a better redactor
 
 ### §7. Classify, route and gate with a decision model first
 
@@ -74,7 +80,7 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §11. The DGX Spark runs only the models; the OpenClaw gateway runs on the home server
 
-*Why.* Performance, feature parity, and it clusters: more Sparks link up for bigger models. The gateway needs no GPU, so the Spark is optional: without one, the home server runs on hosted models.
+*Why.* Performance, feature parity, and it clusters: more Sparks link up for bigger models. The gateway needs no GPU, so the Spark is optional: without one, the home server runs on hosted models. Sparks are also modular/clusterable. 
 *Rejected.* A mini PC (Framework Desktop) for the models. The gateway on the Spark (makes the Spark mandatory, and a box we'd configure by hand).
 *Reopen if.* One box can run both well.
 
@@ -149,3 +155,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* It reaches as many owners as possible, the way microG does. Root is the gate, because OpenClaw needs it. For that reach we accept untested builds and unlocked bootloaders: only the phone we sell is tested (§22).
 *Rejected.* Fairphone only (too few owners). Every device, rooted or not (no product without root). Older Lineage branches (a product layer to keep up per branch).
 *Reopen if.* One pass over every device takes longer than two months on our build host.
+
+### §24. Plugins are Nix flakes: their containers, one agent's skills, and optional phone apps
+
+*Why.* One config system (§13): Nix declares a plugin's containers the same way it declares homecloud's own, so a plugin switches and rolls back like everything else on the home server. OTIUM lists no plugins, so the owner alone decides what runs, with full trust. Plugin updates wait for the owner's OK, because no staged rollout tests a third-party repo.
+*Rejected.* Umbrel-style compose stores (docker-compose next to Nix: a second config system). Agent skills only (the owner would run the services by hand).
+*Reopen if.* Plugin authors won't write the few lines of Nix that declare their containers.
