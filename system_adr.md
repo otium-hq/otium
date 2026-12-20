@@ -137,3 +137,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* Principle 1: the home's address works without us.
 *Rejected.* A subdomain of ours (we'd be load-bearing).
 *Reopen if.* Buying in the owner's name can't be automated at order.
+
+### §22. One phone maker: Fairphone
+
+*Why.* One maker that shares our values: repairable, supported for years, and it relocks with our keys. One device to build, sign and test.
+*Rejected.* Every LineageOS device (per-kernel KernelSU patching, a month of builds, bootloaders left unlocked). Pixels (Google's hardware).
+*Reopen if.* Fairphone stops relocking with custom keys, or leaves LineageOS.
