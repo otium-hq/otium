@@ -167,3 +167,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* Containers are isolated and easy to debug (`docker logs`, `docker exec`), and nearly every self-hosted app ships an image. Nix declares them, so they still switch and roll back with the rest of the system (§13).
 *Rejected.* Native NixOS modules (harder for us to debug). Docker Compose next to Nix (two config systems).
 *Reopen if.* A service we need ships no container image.
+
+### §26. Delivery is static files on S3 and CloudFront, declared in OpenTofu; builds stay on our build host
+
+*Why.* Everything we deliver is a file: the website, the F-Droid repo, update files, ROMs and the binary cache. With no server, it's idle and nearly free until someone downloads, and the build host can be wiped or rebuilt without taking delivery offline. Staging is decided on the device from a percentage in the update file. The signing keys never leave the build host.
+*Rejected.* A server we run, at home or on a VPS (always on, one more box to keep up). Builds in the cloud (our build host's cores and KVM cost nothing). CloudFormation (AWS-only; OpenTofu can move to another provider).
+*Reopen if.* Download bandwidth costs more than a server with bandwidth included.
