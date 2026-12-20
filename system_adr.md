@@ -75,3 +75,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* Performance, feature parity, and it clusters: more Sparks link up for bigger models.
 *Rejected.* A mini PC (Framework Desktop).
 *Reopen if.* One box can run both well.
+
+### §12. wger is the one health store
+
+*Why.* Only our watch and openScale feed health data, and our wger fork already stores every metric they send. One store, no sync between two.
+*Rejected.* A wearables aggregator (connects other vendors' devices, which we don't support). Our own store on FHIR (rebuilds wger's exercises, plans and food).
+*Reopen if.* We support other vendors' wearables.
