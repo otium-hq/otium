@@ -99,3 +99,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* Checkout asks for the provider and plan, and the router confirms CGNAT on first boot. A WireGuard relay gives the home a real public address while TLS still ends at home, so the relay can't read traffic and swaps out easily.
 *Rejected.* Cloudflare Tunnel (Cloudflare ends TLS and reads everything). A relay we run (we'd be load-bearing).
 *Reopen if.* Hoppy-style relays disappear.
+
+### §16. iso builds one generic NixOS image; each home's values are written onto it at flash time
+
+*Why.* One CI artifact for every customer, and per-home secrets (name, sign-up token, DDNS password) never pass through CI.
+*Rejected.* An image built per order (a CI build per customer, their secrets in CI).
+*Reopen if.* Flash-time writes can't reach something the image needs at first boot.
