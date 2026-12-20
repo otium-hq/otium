@@ -90,9 +90,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* A wearables aggregator (connects other vendors' devices, which we don't support). Our own store on FHIR (rebuilds wger's exercises, plans and food).
 *Reopen if.* We support other vendors' wearables.
 
-### §13. The home server runs NixOS, from one flake; Ansible goes. The DGX Spark stays on DGX OS
+### §13. Every box we run, the home server and our build host, runs NixOS from one flake; Ansible goes. The DGX Spark stays on DGX OS
 
-*Why.* The appliance has to be plug and play: atomic updates and one-step rollback for owners who never open a shell. NVIDIA tunes DGX OS for the Spark, so we leave it alone.
+*Why.* The appliance has to be plug and play: atomic updates and one-step rollback for owners who never open a shell. Our build host is also our first home server, so we run the product ourselves. NVIDIA tunes DGX OS for the Spark, so we leave it alone.
 *Rejected.* Debian with Ansible (no rollback, drifts). An image-based OS like Fedora CoreOS (also a rewrite, fewer ready-made service modules). Nix next to Ansible (two config systems). NixOS on the Spark (community-run support, loses NVIDIA's tuning).
 *Reopen if.* NixOS can't run a service we need.
 
@@ -102,11 +102,11 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* GitHub as the source.
 *Reopen if.* GitLab's CI or uptime falls behind.
 
-### §15. A home behind CGNAT is reached over IPv6 first, then a public IPv4 from its provider, then a WireGuard relay like Hoppy
+### §15. A home is reached over IPv4: its own public address, then one from its provider, then an optional WireGuard relay like Hoppy
 
-*Why.* A WireGuard relay gives the home a real public address while TLS still ends at home, so the relay can't read traffic and swaps out easily.
-*Rejected.* Cloudflare Tunnel (Cloudflare ends TLS and reads everything). A relay we run (we'd be load-bearing).
-*Reopen if.* Hoppy-style relays disappear.
+*Why.* The relay gives the home a real public address while TLS still ends at home, so the relay can't read traffic and swaps out easily. The tunnel ends on the server, where Nix declares it and can roll it back. IPv4 only, because Namecheap's dynamic DNS can't update IPv6; phones on IPv6-only networks still reach IPv4 through their carrier.
+*Rejected.* IPv6 first (Namecheap's dynamic DNS is IPv4 only, and a second DNS provider means another account). Cloudflare Tunnel (Cloudflare ends TLS and reads everything). A relay we run (we'd be load-bearing). The tunnel on the router (it routes the whole household through the relay).
+*Reopen if.* Namecheap's dynamic DNS adds IPv6, or Hoppy-style relays disappear.
 
 ### §16. homecloud builds one generic NixOS image; each home's values are written onto it at flash time
 
@@ -161,3 +161,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* One config system (§13): Nix declares a plugin's containers the same way it declares homecloud's own, so a plugin switches and rolls back like everything else on the home server. OTIUM lists no plugins, so the owner alone decides what runs, with full trust. Plugin updates wait for the owner's OK, because no staged rollout tests a third-party repo.
 *Rejected.* Umbrel-style compose stores (docker-compose next to Nix: a second config system). Agent skills only (the owner would run the services by hand).
 *Reopen if.* Plugin authors won't write the few lines of Nix that declare their containers.
+
+### §25. Services run as containers, declared by Nix
+
+*Why.* Containers are isolated and easy to debug (`docker logs`, `docker exec`), and nearly every self-hosted app ships an image. Nix declares them, so they still switch and roll back with the rest of the system (§13).
+*Rejected.* Native NixOS modules (harder for us to debug). Docker Compose next to Nix (two config systems).
+*Reopen if.* A service we need ships no container image.
