@@ -99,7 +99,6 @@ rectangle framework_homelab #line.dashed {
       rectangle speech
       collections media
       collections acquire
-      database garage
       collections life
       rectangle matter_server
       rectangle pay_server
@@ -132,7 +131,6 @@ caddy -- home_assistant: http
 caddy -- media: http
 caddy -- acquire: http
 caddy -- wger: http
-caddy -- garage: s3
 caddy -- life: http
 caddy -- pay_server: http
 caddy -- fdroid: file
