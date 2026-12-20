@@ -25,7 +25,7 @@ What OTIUM matches or beats in the Apple and Google ecosystems. Parity is the fl
 | 19 | Smart home | Home | Home | Home Assistant | |
 | 20 | Find my | Find My | Find Hub | FMD fork + GoogleFindMyTools | |
 | 21 | Full-device backup, new phone | iCloud Backup, Quick Start | Backup, Switch | OTIUM ROM snapshot (root) + restic, Mercury-guided | ✓ |
-| 22 | App store, updates | App Store | Play Store | OTIUM F-Droid repo + F-Droid + Obtainium | |
+| 22 | App store, updates | App Store | Play Store | OTIUM F-Droid repo + F-Droid | |
 | 23 | Anti-theft that survives a reset | Activation Lock | Factory Reset Protection | FMD in the OTIUM ROM | |
 | 24 | Local memory (optional, off by default) | — | Pixel Screenshots | OTIUM agents, on-device index | ✓ |
 | 25 | Fake data when an app insists | — | — | OTIUM ROM | ✓ |

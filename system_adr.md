@@ -28,11 +28,11 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* FCM through microG.
 *Reopen if.* UnifiedPush adoption stalls and the apps we ship drop it.
 
-### §4. Apps come from the OTIUM F-Droid repo and f-droid.org; signed APKs also go on GitLab releases for Obtainium
+### §4. Apps come from the OTIUM F-Droid repo and f-droid.org
 
-*Why.* F-Droid builds from source. setup is the phone's device owner, so it installs without prompts. Obtainium users get updates straight from our releases.
+*Why.* F-Droid builds from source. setup is the phone's device owner, so it installs without prompts.
 *Rejected.* Play Store (needs a Google account). Aurora Store (anonymous Play access, against Google's terms, breaks often).
-*Reopen if.* f-droid.org won't take our apps: then only our repo and releases.
+*Reopen if.* f-droid.org won't take our apps: then only our repo.
 
 ### §5. You talk to the agents in Element, over our own Synapse; engineer sessions working as a coding team use the OpenClaw app
 
