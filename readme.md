@@ -38,6 +38,7 @@ rectangle brand
 rectangle homecloud
 rectangle model_router
 rectangle platform
+rectangle website
 
 rectangle dotfiles
 rectangle rom
@@ -64,6 +65,7 @@ rectangle pay_path #line.dashed {
 cloud temporary_forks
 
 templates -d- brand
+brand -d- website
 templates -d- homecloud
 templates -d- model_router
 templates -d- platform
@@ -187,16 +189,16 @@ frontdesk -u- assistant: call report
 
 ```plantuml
 actor user
-participant order_form
+participant website
 participant us
 participant namecheap
 participant devices
 
-user -> order_form: search for a name
-order_form -> namecheap: api: available? price?
-namecheap --> order_form: yes, $__
-user -> order_form: pick hardware + that name, internet provider + plan, pay once
-order_form -> us: new order
+user -> website: search for a name
+website -> namecheap: api: available? price?
+namecheap --> website: yes, $__
+user -> website: pick hardware + that name, internet provider + plan, pay once
+website -> us: new order
 us -> namecheap: api: make their account (their real details)
 us -> namecheap: api: buy the name
 us -> namecheap: browser agent: DDNS on, read the password
@@ -406,6 +408,7 @@ synapse -> user: notify
 - `homecloud` ☁️ — the home cloud: the home server's NixOS image and the router's settings
 - `model-router` 🧭 — picks the model, logs every attempt
 - `platform` 🏗️ — our build and release servers
+- `website` 🌐 — otium.run: the vision and the order form
 - `rom` 📱 — Otium mobile OS:  LineageOS + microG fork
 - `dotfiles` 🐚 — laptop
 - `agents` 🦞 — OpenClaw agent workspaces + skills
