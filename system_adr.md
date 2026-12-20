@@ -143,3 +143,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* One maker that shares our values: repairable, supported for years, and it relocks with our keys. It's the one phone we boot-test every night.
 *Rejected.* Selling several makers' phones (more to test, and most can't relock with our keys).
 *Reopen if.* Fairphone stops relocking with custom keys, or leaves LineageOS.
+
+### §23. The ROM follows LineageOS's device list: every device on its latest branch that KernelSU can root
+
+*Why.* It reaches as many owners as possible, the way microG does. Root is the gate, because OpenClaw needs it. For that reach we accept untested builds and unlocked bootloaders: only the phone we sell is tested (§22).
+*Rejected.* Fairphone only (too few owners). Every device, rooted or not (no product without root). Older Lineage branches (a product layer to keep up per branch).
+*Reopen if.* The monthly run no longer fits on our build host.
