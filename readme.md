@@ -291,6 +291,31 @@ end
 > open: where your_data lives · open: what the mind coach does in a crisis <br>
 > what you choose makes more things obvious over time
 
+### Updates 🔄
+
+```plantuml
+participant gitlab
+participant platform
+participant home_server
+participant router
+participant phone
+
+gitlab -> platform: release: signed home cloud image, phone OTA, APKs
+platform -> platform: stage it: 1% → 10% → 50% → 100% of homes
+home_server -> platform: a newer home cloud release for me?
+home_server -> home_server: switch to it, check every service, roll back on failure
+home_server -> router: re-apply its settings, if the release changed them
+home_server -> platform: result (version, pass or fail)
+phone -> platform: a newer OTA for me?
+phone -> phone: install to the other slot, reboot (reverts if it won't boot)
+phone -> platform: result (version, pass or fail)
+phone -> platform: F-Droid: newer app versions
+platform -> platform: a failed result halts the stage
+```
+
+> platform: ota.otium.run and fdroid.otium.run <br>
+> GL.iNet and NVIDIA update their own firmware
+
 ### Movie Night 🍿
 
 ```plantuml

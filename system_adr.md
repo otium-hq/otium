@@ -105,3 +105,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* One CI artifact for every customer, and per-home secrets (name, sign-up token, DDNS password) never pass through CI.
 *Rejected.* An image built per order (a CI build per customer, their secrets in CI).
 *Reopen if.* Flash-time writes can't reach something the image needs at first boot.
+
+### §17. Platform serves every update we build; devices pull, in stages
+
+*Why.* The common pattern: signed releases from the maker's server, installed to a spare slot, rolled out 1% → 10% → 50% → 100% and halted on a failed result. Results carry only the version and pass or fail. The router's settings ride the home cloud release, re-applied by the home server.
+*Rejected.* The home server mirroring the phone's updates (an uncommon pattern, more to run). Updating GL.iNet's or NVIDIA's firmware (not ours to update).
+*Reopen if.* Owners want to approve updates before they install.
