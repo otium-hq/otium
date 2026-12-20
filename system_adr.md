@@ -38,21 +38,21 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §5. You talk to the agents in Element, over our own Synapse; engineer sessions working as a coding team use the OpenClaw app
 
-*Why.* Matrix is open, self-hosted and end-to-end encrypted, and bridges other messengers into one inbox. Openclaw app is chosen for engineering sessions as they have the best ux for inteactive coding sessions. 
+*Why.* Matrix is open, self-hosted and end-to-end encrypted, and bridges other messengers into one inbox. The OpenClaw app is for engineering sessions: it has the best UX for interactive coding.
 *Rejected.* Signal (no self-hosted server for bots). SMS. Our own chat app.
 *Reopen if.* The bridges stop working for the messengers people use.
 
 ### §6. A hosted model does the heavy thinking
 
-*Why.* Principle 2. Local models aren't smart enough for everything, and people will always want a smart escape hatch.
-*Rejected.* Local only (too weak today). Hosted, unredacted (breaks principle 2). Presidio as the redactor (polluted the context, slowed turns).
+*Why.* Local models aren't smart enough for everything, and people will always want a smart escape hatch.
+*Rejected.* Local only (too weak today).
 *Reopen if.* Local models catch up.
 
-### §6.5  Custom redactor
+### §6.5. We build our own redactor
 
-*Why.* We build our own redactor
+*Why.* Principle 2 puts a redactor on every hosted turn, so it has to be fast, keep the context clean, and put the real values back exactly; none we tried did all three.
 *Rejected.* Hosted, unredacted (breaks principle 2). Presidio as the redactor (polluted the context, slowed turns).
-*Reopen if.*  Someone makes a better redactor
+*Reopen if.* Someone makes a better redactor.
 
 ### §7. Classify, route and gate with a decision model first
 
@@ -80,7 +80,7 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §11. The DGX Spark runs only the models; the OpenClaw gateway runs on the home server
 
-*Why.* Performance, feature parity, and it clusters: more Sparks link up for bigger models. The gateway needs no GPU, so the Spark is optional: without one, the home server runs on hosted models. Sparks are also modular/clusterable. 
+*Why.* Performance, feature parity, and it clusters: more Sparks link up for bigger models. The gateway needs no GPU, so the Spark is optional: without one, the home server runs on hosted models.
 *Rejected.* A mini PC (Framework Desktop) for the models. The gateway on the Spark (makes the Spark mandatory, and a box we'd configure by hand).
 *Reopen if.* One box can run both well.
 

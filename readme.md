@@ -8,8 +8,7 @@
 
 A self-hosted, open-source lifestyle ecosystem with one AI brain, built on OpenClaw 🦞. It routes work
 between local and paid models and handles home, health, media and adulting through five agents: Mercury (assistant), Janus (front desk),
-Minerva (mind), Atlas (body) and Vulcan (engineer). 
-
+Minerva (mind), Atlas (body) and Vulcan (engineer).
 
 ## Principles
 
@@ -42,24 +41,25 @@ rectangle website
 
 rectangle dotfiles
 rectangle rom
-rectangle launcher3 
+rectangle launcher3
 rectangle agents
 rectangle openclaw_designer
-rectangle wger 
-rectangle epub_audiobook 
+rectangle wger
+rectangle epub_audiobook
 
 rectangle phone_apps #line.dashed {
     rectangle tv_launcher
     rectangle watch
     rectangle setup
     rectangle openclaw_android
+    rectangle ntfy_android
 }
 
 rectangle pay_path #line.dashed {
     rectangle pay_server
     rectangle pay_client
     rectangle emvpt
-    rectangle catima 
+    rectangle catima
 }
 
 cloud temporary_forks
@@ -150,7 +150,7 @@ snapclient -u- snapserver: tcp
 
 > media: jellyfin, navidrome, audiobookshelf <br>
 > life: paperless, synapse, radicale <br>
-> model_provider: deepseek, behind the redactor <br>
+> model_provider: each family's hosted sibling, behind the redactor <br>
 > third_party_apis: plaid, twilio, privacy, pangram, private_email, bandsintown, ticketmaster
 
 ## OpenClaw 🦞
@@ -177,7 +177,7 @@ frontdesk -u- assistant: call report
 ```
 
 > tools: exec, browser, ha, nodes <br>
-> skills: arr, concerts, email, plaid, privacy, pangram, audiobook <br>
+> skills: calendar, phone, concerts, email, plaid, privacy, pangram, audiobook, wger <br>
 > plugin: voice-call (inbound calls → frontdesk, no tools)
 
 ## Sequence
@@ -220,10 +220,10 @@ participant phone
 == router ==
 user -> router: plug in
 router -> namecheap: here is my address (DDNS)
-alt CGNAT
-    router -> router: IPv6, else a public IPv4 from the provider, else a WireGuard relay
-end
 router -> router: forward 80/443 to the home server
+alt CGNAT
+    home_server -> home_server: a public IPv4 from the provider, else a WireGuard relay that ends here
+end
 
 == home server ==
 user -> home_server: plug in
@@ -443,13 +443,13 @@ synapse -> user: notify
 - `brand` 🎨 — shared look: logo, avatars, icons, fonts, wallpapers, season palettes
 - `homecloud` ☁️ — the home cloud: the home server's NixOS image and the router's settings
 - `model-router` 🧭 — picks the model, logs every attempt
-- `platform` 🏗️ — our build and release servers
+- `platform` 🏗️ — our build host and delivery (S3 + CloudFront)
 - `website` 🌐 — otium.run: the vision and the order form
-- `rom` 📱 — Otium mobile OS:  LineageOS + microG fork
+- `rom` 📱 — Otium mobile OS: LineageOS + microG fork
 - `dotfiles` 🐚 — laptop
 - `agents` 🦞 — OpenClaw agent workspaces + skills
 - `openclaw-designer` 🖌️ — design agent for Open Design
-- `tv-launcher`, `watch`, `setup`, `openclaw-android` 🤖 — phone apps built on `rom`
+- `tv-launcher`, `watch`, `setup`, `openclaw-android`, `ntfy-android` 🤖 — phone apps built on `rom`
 - `pay-server`, `pay-client` 💳 — pay path
 
 ### Hard forks we maintain
@@ -458,9 +458,10 @@ synapse -> user: notify
 - `wger` — workout and body metrics
 - `epub-audiobook` — epub to audiobook
 - `catima` — loyalty cards, plus the pay wallet
-- `openclaw-android` — assume we maintain it; pull request upstream
+- `emvpt` — EMV card emulation for the pay path
+- `hastty` — Home Assistant dashboards in the terminal
 
-### Temporary forks: upstream PR pending
+### Forks we carry until upstream merges our change
 
 - `wger-react` — wger's web UI: body composition metric types
 - `openscale-sync` — goal: the phone sends every scale reading to wger, not just weight
