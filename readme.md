@@ -35,7 +35,7 @@ When they collide: feature parity, then open and hackable.
 rectangle templates
 
 rectangle brand
-rectangle iso
+rectangle homecloud
 rectangle model_router
 rectangle platform
 
@@ -64,14 +64,14 @@ rectangle pay_path #line.dashed {
 cloud temporary_forks
 
 templates -d- brand
-templates -d- iso
+templates -d- homecloud
 templates -d- model_router
 templates -d- platform
 templates -d- pay_path
 brand -d- dotfiles
 brand -d- rom
 launcher3 -d- rom
-iso -d- agents
+homecloud -d- agents
 model_router -d- agents
 agents -d- openclaw_designer
 agents -d- wger
@@ -403,7 +403,7 @@ synapse -> user: notify
 ## Repositories 📦
 
 - `brand` 🎨 — shared look: logo, avatars, icons, fonts, wallpapers, season palettes
-- `iso` 💿 — the home server appliance
+- `homecloud` ☁️ — the home cloud: the home server's NixOS image and the router's settings
 - `model-router` 🧭 — picks the model, logs every attempt
 - `platform` 🏗️ — our build and release servers
 - `rom` 📱 — Otium mobile OS:  LineageOS + microG fork
