@@ -30,3 +30,4 @@ What OTIUM matches or beats in the Apple and Google ecosystems. Parity is the fl
 | 24 | Local memory (optional, off by default) | — | Pixel Screenshots | OTIUM agents, on-device index | ✓ |
 | 25 | Fake data when an app insists | — | — | OTIUM ROM | ✓ |
 | 26 | Off-grid messaging | Satellite SOS | Satellite SOS | Meshtastic | |
+| 27 | Reps and sets, counted by the watch | — | — | OTIUM watch + wger | ✓ |
