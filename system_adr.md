@@ -148,4 +148,4 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 *Why.* It reaches as many owners as possible, the way microG does. Root is the gate, because OpenClaw needs it. For that reach we accept untested builds and unlocked bootloaders: only the phone we sell is tested (§22).
 *Rejected.* Fairphone only (too few owners). Every device, rooted or not (no product without root). Older Lineage branches (a product layer to keep up per branch).
-*Reopen if.* The monthly run no longer fits on our build host.
+*Reopen if.* One pass over every device takes longer than two months on our build host.
