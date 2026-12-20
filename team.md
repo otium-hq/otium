@@ -7,7 +7,7 @@ The team follows the architecture. Each role is one speciality, and each instanc
 | instance | repos |
 |---|---|
 | 📐 system-architect | otium, research |
-| 🧔 devops-engineer-1 | homecloud, dotfiles |
+| 🧔 devops-engineer-1 | homecloud, dotfiles, `host/` in platform |
 | 🛠️ os-engineer-1 | rom, launcher3 |
 | ⚙️ backend-engineer-1 | platform |
 | 🤖 android-engineer-1 | setup, ntfy-android |
@@ -43,7 +43,7 @@ product-manager-1 and graphic-designer-1 work with the owner through handoffs, o
 
 ## Rules
 
-- One owner per repo, except `e2e/` in platform.
+- One owner per repo, except `e2e/` and `host/` in platform.
 - Peers message each other's sessions directly about the contract they share, like devops-engineer-1 and android-engineer-1 on sign-up. The system-architect steps in only when a contract changes.
 - A message for an instance that isn't running goes to the system-architect.
 - A second instance of a speciality takes a slot only when its first instance is the bottleneck.
