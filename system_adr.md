@@ -6,7 +6,9 @@ An entry earns its place only if all three hold:
 
 1. **Reach:** it binds more than one repo, or the whole system.
 2. **Real alternatives:** a sane person could have picked differently.
-3. **Invisible:** you can't read it off the code.
+3. **Invisible:** you can't tell why from the code or the readmes.
+
+Entries hold the why; the readmes hold the how.
 
 Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
@@ -30,7 +32,7 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §4. Apps come from the OTIUM F-Droid repo and f-droid.org
 
-*Why.* F-Droid builds from source. setup is the phone's device owner, so it installs without prompts.
+*Why.* F-Droid builds from source.
 *Rejected.* Play Store (needs a Google account). Aurora Store (anonymous Play access, against Google's terms, breaks often).
 *Reopen if.* f-droid.org won't take our apps: then only our repo.
 
@@ -44,13 +46,13 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 *Why.* Principle 2. Local models aren't smart enough for everything, and people will always want a smart escape hatch.
 *Rejected.* Local only (too weak today). Hosted, unredacted (breaks principle 2). Presidio as the redactor (polluted the context, slowed turns).
-*Reopen if.* Local models catch up. Today prompts reach the provider unredacted: the redactor isn't built yet.
+*Reopen if.* Local models catch up.
 
 ### §7. Classify, route and gate with a decision model first
 
 *Why.* Small, local and fast. A chat model is slow and costly for a yes/no.
 *Rejected.* A chat model for everything.
-*Reopen if.* The eval shows the decision model can't beat a small chat model (OpenJev abstained on 96/96 in the phone-sudo eval).
+*Reopen if.* The evals show the decision model can't beat a small chat model.
 
 ### §8. Each skill gets only its own secret; the agent runs sandboxed
 
@@ -96,7 +98,7 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §15. A home behind CGNAT is reached over IPv6 first, then a public IPv4 from its provider, then a WireGuard relay like Hoppy
 
-*Why.* Checkout asks for the provider and plan, and the router confirms CGNAT on first boot. A WireGuard relay gives the home a real public address while TLS still ends at home, so the relay can't read traffic and swaps out easily.
+*Why.* A WireGuard relay gives the home a real public address while TLS still ends at home, so the relay can't read traffic and swaps out easily.
 *Rejected.* Cloudflare Tunnel (Cloudflare ends TLS and reads everything). A relay we run (we'd be load-bearing).
 *Reopen if.* Hoppy-style relays disappear.
 
@@ -108,7 +110,7 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §17. Platform serves every update we build; devices pull, in stages
 
-*Why.* The common pattern: signed releases from the maker's server, installed to a spare slot, rolled out 1% → 10% → 50% → 100% and halted on a failed result. Results carry only the version and pass or fail. The router's settings ride the home cloud release, re-applied by the home server.
+*Why.* It's how most device makers ship updates, and it keeps us out of firmware we don't build.
 *Rejected.* The home server mirroring the phone's updates (an uncommon pattern, more to run). Updating GL.iNet's or NVIDIA's firmware (not ours to update).
 *Reopen if.* Owners want to approve updates before they install.
 
@@ -117,3 +119,21 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* Siblings share prompts, tool calls and quirks, so routing between local and hosted never changes how an agent behaves. Two families is as many quirks as people can keep in their heads, and the second slot is how a new maker gets in: its family replaces one by beating it in evals within the price per token.
 *Rejected.* One family (tied to one company's roadmap). A local and a hosted model from different makers (they behave differently). More families (too many quirks).
 *Reopen if.* One local model does every job well.
+
+### §19. Each agent sees only its own skills
+
+*Why.* An injected prompt reaches only that agent's tools. Janus, who answers strangers' calls, has none.
+*Rejected.* One agent with every skill.
+*Reopen if.* Handoffs between agents cost more than they protect.
+
+### §20. Voice goes to Home Assistant first; OpenClaw only when no command matches
+
+*Why.* Everyday commands answer locally in under a second, with no model.
+*Rejected.* Every utterance to the agent (slower, costlier).
+*Reopen if.* The decision model routes as fast.
+
+### §21. Each home's domain is bought in the owner's name
+
+*Why.* Principle 1: the home's address works without us.
+*Rejected.* A subdomain of ours (we'd be load-bearing).
+*Reopen if.* Buying in the owner's name can't be automated at order.
