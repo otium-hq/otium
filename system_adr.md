@@ -8,4 +8,58 @@ An entry earns its place only if all three hold:
 2. **Real alternatives:** a sane person could have picked differently.
 3. **Invisible:** you can't read it off the code.
 
-Each entry: **Decision** · **Reason** · **Rejected** · **Reopen if**.
+Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
+
+### §1. OpenClaw is the agent runtime
+
+*Why.* Gateway, phone and laptop nodes, skills, browser and voice calls already exist. Building our own means rebuilding all of it.
+*Rejected.* Our own runtime.
+*Reopen if.* Upstream goes closed or stops taking our changes.
+
+### §2. The phone runs LineageOS + microG, with KernelSU root
+
+*Why.* The agents need root to act on the phone. microG keeps apps that expect Google working without a Google account. LineageOS supports the Fairphone.
+*Rejected.* GrapheneOS (refuses root by design, no microG). /e/OS (a LineageOS fork with its own cloud: we'd fork a fork).
+*Reopen if.* KernelSU or LineageOS drops our phone.
+
+### §3. Push goes over UnifiedPush; ntfy is the only distributor
+
+*Why.* Principle 3: Google's push (FCM) would make a closed part load-bearing. ntfy is self-hosted.
+*Rejected.* FCM through microG.
+*Reopen if.* UnifiedPush adoption stalls and the apps we ship drop it.
+
+### §4. Apps come from the OTIUM F-Droid repo and f-droid.org; signed APKs also go on GitLab releases for Obtainium
+
+*Why.* F-Droid builds from source. setup is the phone's device owner, so it installs without prompts. Obtainium users get updates straight from our releases.
+*Rejected.* Play Store (needs a Google account). Aurora Store (anonymous Play access, against Google's terms, breaks often).
+*Reopen if.* f-droid.org won't take our apps: then only our repo and releases.
+
+### §5. You talk to the agents in Element, over our own Synapse; engineer sessions working as a coding team use the OpenClaw app
+
+*Why.* Matrix is open, self-hosted and end-to-end encrypted, and bridges other messengers into one inbox.
+*Rejected.* Signal (no self-hosted server for bots). SMS. Our own chat app.
+*Reopen if.* The bridges stop working for the messengers people use.
+
+### §6. A hosted model does the heavy thinking, behind our redactor; unredacted only if you opt in
+
+*Why.* Principle 2. Local models aren't smart enough for everything, and people will always want a smart escape hatch.
+*Rejected.* Local only (too weak today). Hosted, unredacted (breaks principle 2). Presidio as the redactor (polluted the context, slowed turns).
+*Reopen if.* Local models catch up. Today prompts reach the provider unredacted: the redactor isn't built yet.
+
+### §7. Classify, route and gate with a decision model first
+
+*Why.* Small, local and fast. A chat model is slow and costly for a yes/no.
+*Rejected.* A chat model for everything.
+*Reopen if.* The eval shows the decision model can't beat a small chat model (OpenJev abstained on 96/96 in the phone-sudo eval).
+
+### §8. Each skill gets only its own secret; the agent runs sandboxed
+
+*Why.* The threat is prompt injection: a poisoned email or page asks the agent to read or send its secrets. Its shell and file tools can't open the secrets file. Bank passwords never go in it: you manage those.
+*Rejected.* One secrets file the agent can read. A password vault the agent unlocks (same exposure, more parts).
+*Reopen if.* The injection tests show a leak.
+
+### §9. Upstream first; fork only when a change doesn't belong upstream or is refused
+
+*Why.* A fork costs maintenance forever, and upstream work grows the wider FOSS ecosystem.
+*Rejected.* Fork by default.
+*Reopen if.* Never: this is how we work with every project.
