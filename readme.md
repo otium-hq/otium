@@ -81,10 +81,11 @@ rom -d- phone_apps
 
 > gray = hard fork we maintain · top is built first · each repo needs the ones above it
 
-## Deployment 🚀
+## Components 🧩
 
 ```plantuml
 cloud third_party_apis
+cloud model_provider
 
 rectangle GL_iNET_Flint3_router #line.dashed {
   rectangle  openwrt
@@ -103,11 +104,14 @@ rectangle framework_homelab #line.dashed {
       rectangle matter_server
       rectangle pay_server
       rectangle wger
+      rectangle ntfy
+      rectangle fdroid
       rectangle openclaw_gateway
+      rectangle redactor
     }
 }
 
-rectangle dgx_spark #line.dashed {
+rectangle "dgx_spark (optional)" as dgx_spark #line.dashed {
     person ollama
 }
 
@@ -122,9 +126,11 @@ rectangle fairphone #line.dashed {
     rectangle phone_node
 }
 
-openclaw_gateway -l- ollama: http
+openclaw_gateway -d- ollama: http
 openclaw_gateway -u- caddy: https
-openclaw_gateway -r- third_party_apis: https
+openclaw_gateway -u- third_party_apis: https
+openclaw_gateway -r- redactor
+redactor -u- model_provider: https
 laptop_node -u- openclaw_gateway: wss
 phone_node -u- openclaw_gateway: wss
 caddy -- home_assistant: http
@@ -134,6 +140,7 @@ caddy -- wger: http
 caddy -- life: http
 caddy -- pay_server: http
 caddy -- fdroid: file
+caddy -- ntfy: http
 home_assistant -- speech: wyoming
 home_assistant -- music_assistant: http
 home_assistant -- matter_server: ws
@@ -144,7 +151,8 @@ snapclient -u- snapserver: tcp
 > media: jellyfin, navidrome, audiobookshelf <br>
 > acquire: radarr, sonarr, lidarr, lazylibrarian, bazarr, prowlarr, sabnzbd <br>
 > life: paperless, synapse, radicale <br>
-> third_party_apis: deepseek, plaid, twilio, privacy, pangram, private_email, bandsintown, ticketmaster
+> model_provider: deepseek, behind the redactor <br>
+> third_party_apis: plaid, twilio, privacy, pangram, private_email, bandsintown, ticketmaster
 
 ## OpenClaw 🦞
 
@@ -157,10 +165,12 @@ rectangle openclaw #line.dashed {
     rectangle frontdesk
 }
 person ollama
-person deepseek
+rectangle redactor
+person model_provider
 
 assistant -l- ollama: http
-assistant -u- deepseek: https
+assistant -u- redactor
+redactor -u- model_provider: https
 assistant -d- mind
 assistant -d- body
 assistant -d- engineer
@@ -186,7 +196,7 @@ participant router
 user -> order_form: search for a name
 order_form -> namecheap: api: available? price?
 namecheap --> order_form: yes, $__
-user -> order_form: pick hardware + that name, pay once
+user -> order_form: pick hardware + that name, internet provider + plan, pay once
 order_form -> us: new order
 us -> namecheap: api: make their account (their real details)
 us -> namecheap: api: buy the name
@@ -199,6 +209,9 @@ namecheap -> user: api: reset link, set your password, accept the terms
 user -> router: plug in, power on
 router -> namecheap: here is my address (DDNS)
 namecheap --> router: updated, the name is live
+alt CGNAT
+    router -> router: IPv6, else a public IPv4 from the provider, else a WireGuard relay
+end
 ```
 
 > the router repeats the address update whenever the address changes
