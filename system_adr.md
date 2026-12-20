@@ -87,3 +87,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* The appliance has to be plug and play: atomic updates and one-step rollback for owners who never open a shell. NVIDIA tunes DGX OS for the Spark, so we leave it alone.
 *Rejected.* Debian with Ansible (no rollback, drifts). An image-based OS like Fedora CoreOS (also a rewrite, fewer ready-made service modules). Nix next to Ansible (two config systems). NixOS on the Spark (community-run support, loses NVIDIA's tuning).
 *Reopen if.* NixOS can't run a service we need.
+
+### §14. GitLab is the source; GitHub only mirrors and carries upstream PRs
+
+*Why.* GitLab's CI/CD API is the strongest, our runner is registered against it, and in our experience it has fewer outages and security problems than GitHub.
+*Rejected.* GitHub as the source.
+*Reopen if.* GitLab's CI or uptime falls behind.
