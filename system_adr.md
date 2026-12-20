@@ -111,3 +111,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* The common pattern: signed releases from the maker's server, installed to a spare slot, rolled out 1% → 10% → 50% → 100% and halted on a failed result. Results carry only the version and pass or fail. The router's settings ride the home cloud release, re-applied by the home server.
 *Rejected.* The home server mirroring the phone's updates (an uncommon pattern, more to run). Updating GL.iNet's or NVIDIA's firmware (not ours to update).
 *Reopen if.* Owners want to approve updates before they install.
+
+### §18. Two models: one local, one hosted, from any maker, picked by evals under a price cap
+
+*Why.* People can keep two models' quirks in their heads. Two fixed slots give new model makers a way in: a model takes a slot by beating its evals within the price per token.
+*Rejected.* One maker's small and big pair (tied to one company's roadmap). A model per task type (too many quirks to manage).
+*Reopen if.* One local model does both jobs well.
