@@ -81,3 +81,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* Only our watch and openScale feed health data, and our wger fork already stores every metric they send. One store, no sync between two.
 *Rejected.* A wearables aggregator (connects other vendors' devices, which we don't support). Our own store on FHIR (rebuilds wger's exercises, plans and food).
 *Reopen if.* We support other vendors' wearables.
+
+### §13. Both home servers run NixOS, from one flake; Ansible goes
+
+*Why.* The appliance has to be plug and play: atomic updates and one-step rollback for owners who never open a shell. One config system for both boxes.
+*Rejected.* Debian with Ansible (no rollback, drifts). An image-based OS like Fedora CoreOS (also a rewrite, fewer ready-made service modules). Nix next to Ansible (two config systems).
+*Reopen if.* NixOS on the DGX Spark breaks driver or CUDA updates: its support is community-run, not NVIDIA's.
