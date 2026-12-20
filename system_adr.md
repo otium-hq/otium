@@ -93,3 +93,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* GitLab's CI/CD API is the strongest, our runner is registered against it, and in our experience it has fewer outages and security problems than GitHub.
 *Rejected.* GitHub as the source.
 *Reopen if.* GitLab's CI or uptime falls behind.
+
+### §15. A home behind CGNAT is reached over IPv6 first, then a public IPv4 from its provider, then a WireGuard relay like Hoppy
+
+*Why.* Checkout asks for the provider and plan, and the router confirms CGNAT on first boot. A WireGuard relay gives the home a real public address while TLS still ends at home, so the relay can't read traffic and swaps out easily.
+*Rejected.* Cloudflare Tunnel (Cloudflare ends TLS and reads everything). A relay we run (we'd be load-bearing).
+*Reopen if.* Hoppy-style relays disappear.
