@@ -103,12 +103,12 @@ rectangle framework_homelab #line.dashed {
       rectangle matter_server
       rectangle pay_server
       rectangle wger
+      rectangle openclaw_gateway
     }
 }
 
 rectangle dgx_spark #line.dashed {
     person ollama
-    rectangle openclaw_gateway
 }
 
 rectangle pi_zero #line.dashed {

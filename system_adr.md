@@ -70,10 +70,10 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* The card's master key on the phone (the Visa CVN18 profile): whoever extracts it makes unlimited taps.
 *Reopen if.* A real issuer takes over and hands us its own key model.
 
-### §11. The models and the OpenClaw gateway run on a DGX Spark; home services run on the tower
+### §11. The DGX Spark runs only the models; the OpenClaw gateway runs on the home server
 
-*Why.* Performance, feature parity, and it clusters: more Sparks link up for bigger models.
-*Rejected.* A mini PC (Framework Desktop).
+*Why.* Performance, feature parity, and it clusters: more Sparks link up for bigger models. The gateway needs no GPU, so the Spark is optional: without one, the home server runs on hosted models.
+*Rejected.* A mini PC (Framework Desktop) for the models. The gateway on the Spark (makes the Spark mandatory, and a box we'd configure by hand).
 *Reopen if.* One box can run both well.
 
 ### §12. wger is the one health store
