@@ -7,7 +7,7 @@ The team follows the architecture. Each role is one speciality, and each instanc
 | instance | repos | wave |
 |---|---|---|
 | 📐 system-architect | otium, research | 1 |
-| ❄️ nix-engineer-1 | homecloud | 1 |
+| 🧔 devops-engineer-1 | homecloud | 1 |
 | 🛠️ os-engineer-1 | rom, launcher3 | 1 |
 | ⚙️ backend-engineer-1 | platform, homecloud's sign-up service | 1 |
 | 🤖 android-engineer-1 | setup, ntfy-android | 1 |
