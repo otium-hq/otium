@@ -183,16 +183,15 @@ frontdesk -u- assistant: call report
 
 ## Sequence
 
-### Onboarding: order and first boot 🧭
+### Onboarding: order 🧭
 
 ```plantuml
 actor user
 participant order_form
 participant us
 participant namecheap
-participant router
+participant devices
 
-== order ==
 user -> order_form: search for a name
 order_form -> namecheap: api: available? price?
 namecheap --> order_form: yes, $__
@@ -201,19 +200,52 @@ order_form -> us: new order
 us -> namecheap: api: make their account (their real details)
 us -> namecheap: api: buy the name
 us -> namecheap: browser agent: DDNS on, read the password
-us -> router: script: set up the box (name + DDNS password)
+us -> devices: script: flash and pair them (the name, DDNS password, one-time enrol token)
 us -> user: manual: ship
 namecheap -> user: api: reset link, set your password, accept the terms
+```
 
-== first boot ==
-user -> router: plug in, power on
+> devices: router, home server, phone, DGX Spark (optional)
+
+### Onboarding: plug in 🔌
+
+```plantuml
+actor user
+participant router
+participant namecheap
+participant home_server
+participant lets_encrypt
+participant dgx_spark
+participant phone
+
+== router ==
+user -> router: plug in
 router -> namecheap: here is my address (DDNS)
-namecheap --> router: updated, the name is live
 alt CGNAT
     router -> router: IPv6, else a public IPv4 from the provider, else a WireGuard relay
 end
+router -> router: forward 80/443 to the home server
+
+== home server ==
+user -> home_server: plug in
+home_server -> home_server: NixOS boots; each service makes its own secrets
+home_server -> lets_encrypt: a certificate per <service>.<domain>
+home_server -> home_server: make the owner's account in every service
+opt DGX Spark
+    user -> dgx_spark: plug in
+    home_server -> dgx_spark: route local models to it
+end
+
+== phone ==
+user -> phone: power on
+phone -> home_server: enrol over the home network (one-time token)
+home_server --> phone: every app's sign-in, gateway pairing
+phone -> phone: setup installs the apps, signs each in, gives OpenClaw and the owner root
+phone -> home_server: OpenClaw node joins the gateway; ntfy push on
+home_server -> user: Mercury in Element: "all set"
 ```
 
+> the user only waits: certificates and app installs take a few minutes <br>
 > the router repeats the address update whenever the address changes
 
 ### Onboarding: interviews, then the daily loop 🎙️
