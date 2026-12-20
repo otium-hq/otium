@@ -63,3 +63,15 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* A fork costs maintenance forever, and upstream work grows the wider FOSS ecosystem.
 *Rejected.* Fork by default.
 *Reopen if.* Never: this is how we work with every project.
+
+### §10. Tap to pay: pay-server keeps the master key; the phone gets keys that each work for one tap
+
+*Why.* A key pulled off a stolen or rooted phone is worth one tap, and the server can revoke the card.
+*Rejected.* The card's master key on the phone (the Visa CVN18 profile): whoever extracts it makes unlimited taps.
+*Reopen if.* A real issuer takes over and hands us its own key model.
+
+### §11. The models and the OpenClaw gateway run on a DGX Spark; home services run on the tower
+
+*Why.* Performance, feature parity, and it clusters: more Sparks link up for bigger models.
+*Rejected.* A mini PC (Framework Desktop).
+*Reopen if.* One box can run both well.
