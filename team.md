@@ -20,6 +20,7 @@ The team follows the architecture. Each role is one speciality, and each instanc
 | 🖥️ frontend-engineer-1 | wger-react |
 | 🧭 product-manager-1 | the vision and the website's copy |
 | 🎨 graphic-designer-1 | brand, the website's visuals |
+| 🪑 industrial-designer-1 | desktop-tiles, speaker-base, phone-case |
 
 ## Order
 
@@ -39,7 +40,7 @@ At most five agents run at once: the system-architect and four others. When one 
 | 10 | 🤖 android-engineer-2 | phone sign-up | pay, the watch and the TV on the signed-in phone |
 | 11 | 🖥️ frontend-engineer-1 | wger's body screens | polish them in wger-react |
 
-product-manager-1 and graphic-designer-1 work with the owner through handoffs, outside the five, when the owner has the attention.
+product-manager-1, graphic-designer-1 and industrial-designer-1 work with the owner through handoffs, outside the five, when the owner has the attention. industrial-designer-1 waits on the owner's prototype prints.
 
 ## Rules
 

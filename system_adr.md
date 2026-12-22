@@ -117,7 +117,7 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 ### §17. Platform serves every update we build; devices pull, in stages
 
 *Why.* It's how most device makers ship updates, and it keeps us out of firmware we don't build.
-*Rejected.* The home server mirroring the phone's updates (an uncommon pattern, more to run). Updating GL.iNet's or NVIDIA's firmware (not ours to update).
+*Rejected.* The home server mirroring the phone's updates (an uncommon pattern, more to run). Updating NVIDIA's firmware (not ours to update).
 *Reopen if.* Owners want to approve updates before they install.
 
 ### §18. Two model families, each a small local model with its big hosted sibling, picked by evals under a price cap
@@ -173,3 +173,15 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* Everything we deliver is a file: the website, the F-Droid repo, update files, ROMs and the binary cache. With no server, it's idle and nearly free until someone downloads, and the build host can be wiped or rebuilt without taking delivery offline. Each device keeps a fixed bucket, and the published files decide which buckets see a release, so staging needs no server and phones keep the stock updater. The signing keys never leave the build host.
 *Rejected.* A server we run, at home or on a VPS (always on, one more box to keep up). Builds in the cloud (our build host's cores and KVM cost nothing). CloudFormation (AWS-only; OpenTofu can move to another provider).
 *Reopen if.* Download bandwidth costs more than a server with bandwidth included.
+
+### §27. Routers run upstream OpenWrt that homecloud builds with Image Builder; we sell only models upstream supports
+
+*Why.* Principle 3: vendor firmware would make a closed part load-bearing. Image Builder assembles upstream's own packages with our settings, with no compiling and no fork, and it can only target models upstream supports, so a model without upstream support can't slip in. One router per color at the same spec (tri-band Wi-Fi 7), so picking a color never costs features. White is the ASUS ZenWiFi BT8 (upstream since 25.12). Black is the GL.iNet Flint 3, which ships once upstream supports its chip (IPQ5332, openwrt/openwrt#23161): we help land that upstream rather than carry a fork. We accept its known Qualcomm Wi-Fi firmware hang (after hours of heavy load the radios drop for seconds, then recover) until Qualcomm fixes it. Both models were FCC-authorized before routers made abroad went on the FCC Covered List (2026-03-23), so both can still be sold in the US. The home server flashes a new image when a release changes it.
+*Rejected.* GL.iNet Flint 2 (black, but Wi-Fi 6). GL.iNet Flint 4 (matches the BT8, but has no FCC authorization). TP-Link BE450 and ASUS RT-BE59 (no 6 GHz band). A black cover over a white BT8. Vendor firmware with our settings applied on top (closed and load-bearing). Building OpenWrt from source (then we own a fork).
+*Reopen if.* The Flint 3's chip stalls upstream or its Wi-Fi hang gets worse; GL.iNet wins a Conditional Approval for the Flint 4; counsel finds we can't sell a router we flashed; or a router needs a package upstream doesn't carry.
+
+### §28. A device's open-source share is the installed bytes of its shipped image under an open license; closed firmware counts as closed
+
+*Why.* Bytes are the one measure that also covers closed firmware, which has no source to count. Each device gets its own number from its own build: router, home server, phone and laptop. The Home AI box is reported on its own (CUDA alone is gigabytes). Installed (uncompressed) bytes, because a compressed image can't be split by component. Licenses come from each build's own metadata (NixOS `meta.license`, OpenWrt `PKG_LICENSE`, the ROM's vendor-file list), and one table judges them all: nixpkgs' `lib.licenses`, by SPDX ID, at the revision our build host pins. Deprecated SPDX IDs are first rewritten to the replacements SPDX publishes (`<obsoletedBy>` in one pinned `spdx/license-list-XML` release that every build reads), repeated until none is left; a `WITH` expression is open only if both its license and its exception are free; vague kinds like a bare "BSD" are not guessed. A component is open only if every license it lists is free there. No license, or an ID the table doesn't know, counts as closed. The number is an estimate: we publish it with the work behind it (component list, bytes, license, and how much was unknown). The site shows no number until a build has produced one.
+*Rejected.* Counting packages (one closed firmware package counts the same as a whole library). Counting lines of source (closed parts have none, so the share comes out inflated).
+*Reopen if.* A build can't attribute its bytes to a license.

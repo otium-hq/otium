@@ -39,6 +39,12 @@ rectangle model_router
 rectangle platform
 rectangle website
 
+rectangle parts #line.dashed {
+    rectangle desktop_tiles
+    rectangle speaker_base
+    rectangle phone_case
+}
+
 rectangle dotfiles
 rectangle rom
 rectangle launcher3
@@ -66,6 +72,8 @@ cloud temporary_forks
 
 templates -d- brand
 brand -d- website
+templates -d- parts
+brand -d- parts
 templates -d- homecloud
 templates -d- model_router
 templates -d- platform
@@ -89,7 +97,7 @@ rom -d- phone_apps
 cloud third_party_apis
 cloud model_provider
 
-rectangle GL_iNET_Flint3_router #line.dashed {
+rectangle "router: ASUS ZenWiFi BT8 (white) or GL.iNet Flint 3 (black)" as router #line.dashed {
   rectangle  openwrt
 }
 
@@ -113,7 +121,7 @@ rectangle framework_homelab #line.dashed {
 }
 
 rectangle "dgx_spark (optional)" as dgx_spark #line.dashed {
-    person ollama
+    person llama_cpp
 }
 
 rectangle pi_zero #line.dashed {
@@ -127,7 +135,7 @@ rectangle fairphone #line.dashed {
     rectangle phone_node
 }
 
-openclaw_gateway -d- ollama: http
+openclaw_gateway -d- llama_cpp: http
 openclaw_gateway -u- caddy: https
 openclaw_gateway -u- third_party_apis: https
 openclaw_gateway -r- redactor
@@ -163,11 +171,11 @@ rectangle openclaw #line.dashed {
     rectangle engineer
     rectangle frontdesk
 }
-person ollama
+person llama_cpp
 rectangle redactor
 person model_provider
 
-assistant -l- ollama: http
+assistant -l- llama_cpp: http
 assistant -u- redactor
 redactor -u- model_provider: https
 assistant -d- mind
@@ -299,11 +307,11 @@ participant home_server
 participant router
 participant phone
 
-gitlab -> platform: release: signed home cloud image, phone OTA, APKs
+gitlab -> platform: release: signed home cloud image, router images, phone OTA, APKs
 platform -> platform: stage it: 1% → 10% → 50% → 100% of homes
 home_server -> platform: a newer home cloud release for me?
 home_server -> home_server: switch to it, check every service, roll back on failure
-home_server -> router: re-apply its settings, if the release changed them
+home_server -> router: flash its new OpenWrt image, if the release changed it
 home_server -> platform: result (version, pass or fail)
 phone -> platform: a newer OTA for me?
 phone -> phone: install to the other slot, reboot (reverts if it won't boot)
@@ -313,7 +321,7 @@ platform -> platform: a failed result halts the stage
 ```
 
 > platform: ota.otium.run and fdroid.otium.run <br>
-> GL.iNet and NVIDIA update their own firmware
+> NVIDIA updates its own firmware
 
 ### Plugins 🧱
 
@@ -365,7 +373,7 @@ participant voice_pe
 participant home_assistant
 participant speech
 participant openclaw
-participant ollama
+participant llama_cpp
 participant doordash
 participant jellyfin
 participant music_assistant
@@ -383,7 +391,7 @@ user -> voice_pe: "thai themed movie night"
 voice_pe -> home_assistant: audio
 home_assistant -> speech: whisper
 home_assistant -> openclaw: no intent match
-openclaw -> ollama: plan from memory (tastes)
+openclaw -> llama_cpp: plan from memory (tastes)
 openclaw -> doordash: browser: order favorite thai dish
 openclaw -> jellyfin: queue ong bak
 openclaw -> home_assistant: lights warm + dim
@@ -445,6 +453,9 @@ synapse -> user: notify
 - `model-router` 🧭 — picks the model, logs every attempt
 - `platform` 🏗️ — our build host and delivery (S3 + CloudFront)
 - `website` 🌐 — otium.run: the vision and the order form
+- `desktop-tiles` 🪑 — walnut tiles for the Framework Desktop
+- `speaker-base` 🪑 — the base that makes the Edifier D32 and the puck one unit
+- `phone-case` 🪑 — the Fairphone 6 case
 - `rom` 📱 — Otium mobile OS: LineageOS + microG fork
 - `dotfiles` 🐚 — laptop
 - `agents` 🦞 — OpenClaw agent workspaces + skills
