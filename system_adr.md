@@ -38,9 +38,9 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §5. You talk to the agents in Element, over our own Synapse; engineer sessions working as a coding team use the OpenClaw app
 
-*Why.* Matrix is open, self-hosted and end-to-end encrypted, and bridges other messengers into one inbox. The OpenClaw app is for engineering sessions: it has the best UX for interactive coding.
-*Rejected.* Signal (no self-hosted server for bots). SMS. Our own chat app.
-*Reopen if.* The bridges stop working for the messengers people use.
+*Why.* Matrix is open and self-hosted, and bridges other messengers into one inbox. End-to-end encryption is off: the agents are in nearly every chat, so its keys would sit on the same server as the messages, and it costs people recovery keys, verification prompts and lost history. Messages still travel over HTTPS. The chat app must never ask anyone to set up or verify encryption. The OpenClaw app is for engineering sessions: it has the best UX for interactive coding.
+*Rejected.* End-to-end encryption on by default (a lost recovery key loses the chats). Signal (no self-hosted server for bots). SMS. Our own chat app.
+*Reopen if.* The bridges stop working for the messengers people use, or people in one home want chats the server can't read.
 
 ### §6. A hosted model does the heavy thinking
 
