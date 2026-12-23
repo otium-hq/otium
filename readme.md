@@ -120,7 +120,7 @@ rectangle framework_homelab #line.dashed {
     }
 }
 
-rectangle "dgx_spark (optional)" as dgx_spark #line.dashed {
+rectangle "ai_server (optional)" as ai_server #line.dashed {
     person llama_cpp
 }
 
@@ -156,7 +156,8 @@ music_assistant -- snapserver: tcp
 snapclient -u- snapserver: tcp
 ```
 
-> llama_cpp: on the DGX Spark, or on a home server with enough memory; homes with neither use model_provider <br>
+> ai_server: a DGX Spark today <br>
+> llama_cpp: on the AI server, or on a home server with enough memory; homes with neither use model_provider <br>
 > media: jellyfin, navidrome, audiobookshelf <br>
 > life: paperless, synapse, radicale <br>
 > model_provider: each family's hosted sibling, behind the redactor <br>
@@ -213,7 +214,7 @@ us -> user: manual: ship
 namecheap -> user: api: reset link, set your password, accept the terms
 ```
 
-> devices: router, home server, phone, DGX Spark (optional)
+> devices: router, home server, phone, AI server (optional)
 
 ### Onboarding: plug in 🔌
 
@@ -223,7 +224,7 @@ participant router
 participant namecheap
 participant home_server
 participant lets_encrypt
-participant dgx_spark
+participant ai_server
 participant phone
 
 == router ==
@@ -240,9 +241,9 @@ home_server -> router: this home's Wi-Fi and settings
 home_server -> namecheap: here is my address (DDNS)
 home_server -> lets_encrypt: a certificate per <service>.<domain>
 home_server -> home_server: make the owner's account in every service
-opt DGX Spark
-    user -> dgx_spark: plug in
-    home_server -> dgx_spark: route local models to it
+opt AI server
+    user -> ai_server: plug in
+    home_server -> ai_server: route local models to it
 end
 
 == phone ==

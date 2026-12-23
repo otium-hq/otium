@@ -80,8 +80,8 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §11. OpenClaw's gateway always runs on the home server; the models run where the owner chooses
 
-*Why.* The gateway needs no GPU, so no home has to buy an AI box to have OpenClaw. The owner picks where the models run by what they value (privacy, cost, speed): a paid online model behind the redactor, the home server itself with enough memory, or an optional DGX Spark, which clusters for bigger models. We offer the home server as a place for models once it passes a test on a real Framework Desktop.
-*Rejected.* The gateway on the Spark (makes the Spark mandatory, and a box we'd configure by hand). One fixed place for the models (some owners can afford more memory but not a Spark).
+*Why.* The gateway needs no GPU, so no home has to buy an AI box to have OpenClaw. The owner picks where the models run by what they value (privacy, cost, speed): a paid online model behind the redactor, the home server itself with enough memory, or an optional AI server (a DGX Spark today), which clusters for bigger models. We offer the home server as a place for models once it passes a test on a real Framework Desktop.
+*Rejected.* The gateway on the AI server (makes it mandatory, and a box we'd configure by hand). One fixed place for the models (some owners can afford more memory but not an AI server).
 *Reopen if.* The home server can't run its apps and a model at once.
 
 ### §12. wger is the one health store
