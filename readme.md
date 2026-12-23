@@ -248,7 +248,7 @@ end
 
 == phone ==
 user -> phone: power on
-phone -> home_server: enrol over the home network (one-time token)
+phone -> home_server: enrol (one-time token)
 home_server --> phone: every app's sign-in, gateway pairing
 phone -> phone: setup installs the apps, signs each in, gives OpenClaw and the owner root
 phone -> home_server: OpenClaw node joins the gateway; ntfy push on
