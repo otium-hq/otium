@@ -4,7 +4,7 @@ What OTIUM matches or beats in the Apple and Google ecosystems. Parity is the fl
 
 | # | Feature | Apple | Google | Equivalent | Surpass |
 |---|---|---|---|---|---|
-| 1 | Messages, calls | Messages, FaceTime | Messages, Meet | Element | |
+| 1 | Messages, calls, every messenger in one inbox | Messages, FaceTime | Messages, Meet | Element + Matrix bridges (WhatsApp and Telegram first) | ✓ |
 | 2 | Call screening | Live Voicemail | Call Screen | OTIUM Janus | ✓ |
 | 3 | Camera, photos | Photos, iCloud | Photos | Immich | |
 | 4 | Browser, passwords, passkeys | Safari, Passwords | Chrome, Password Manager | Mercury manages OTIUM apps only | |
