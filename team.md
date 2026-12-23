@@ -32,8 +32,8 @@ At most five agents run at once: the system-architect and four others. When one 
 | 1 | 🧔 devops-engineer-1 | — | the build host runs NixOS, and every pipeline is green on it |
 | 1 | 🧔 devops-engineer-2 | — | the homecloud image passes its NixOS test in a VM · phone sign-up |
 | 2 | 🛠️ os-engineer-1 | — | signed Fairphone builds with updates over the air and KernelSU · then the overnight run for every other device |
-| 3 | 🤖 android-engineer-1 | — | the first-boot wizard |
-| 4 | ⚙️ backend-engineer-1 | — | the order station · the update server with staged rollouts and the device list |
+| 3 | 🤖 android-engineer-1 | homecloud's sign-up endpoint | phone sign-up in the first-boot wizard |
+| 4 | ⚙️ backend-engineer-1 | a signed release to deliver: the homecloud image or the phone ROM | the update server with staged rollouts and the device list · then the order station, once the server image, router image, signed ROM and USB pairing exist and we have the real devices |
 | 5 | 🧠 ml-engineer-1 | a free slot | the redactor, routing and evals |
 | 6 | 🧪 qa-engineer-1 | a home that boots from the image | the plug-in and update sequences as nightly tests |
 | 7 | 💬 prompt-engineer-1 | a free slot | each agent's skills |
