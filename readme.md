@@ -313,9 +313,9 @@ participant phone
 gitlab -> platform: release: signed home cloud image, router images, phone OTA, APKs
 platform -> platform: stage it: 1% → 10% → 50% → 100% of homes
 home_server -> platform: a newer home cloud release for me?
-home_server -> home_server: switch to it, check every service, roll back on failure
+home_server -> home_server: 3 to 5 am: copy the databases, reboot into it, check every service; on failure go back, data included
 home_server -> router: flash its new OpenWrt image, if the release changed it
-home_server -> platform: result (version, pass or fail)
+home_server -> platform: result (version, pass or which service failed; anonymous)
 phone -> platform: a newer OTA for me?
 phone -> phone: install to the other slot, reboot (reverts if it won't boot)
 phone -> platform: result (version, pass or fail)
@@ -325,6 +325,34 @@ platform -> platform: a failed result halts the stage
 
 > platform: ota.otium.run and fdroid.otium.run <br>
 > NVIDIA updates its own firmware
+
+### Backup 🛟
+
+```plantuml
+actor owner
+participant mercury
+participant home_server
+participant destination
+participant new_server
+
+mercury -> owner: intake: where should backups go? a storage service, or a drive kept elsewhere
+owner -> home_server: press the power button; on its page, enter the destination
+home_server -> destination: first backup, read a file back
+home_server -> owner: recovery sheet to print (QR and text); the phone keeps a copy
+loop every hour
+    home_server -> destination: restic: what changed, while every app runs
+end
+opt backups stop
+    home_server -> owner: one message: since when, and why
+end
+== the server is gone ==
+owner -> new_server: plug it in, scan the recovery sheet
+new_server -> destination: fetch the newest backup
+new_server -> new_server: put the home's values and data back, start every app
+```
+
+> history: 24 hourly, 30 daily, weekly for a year <br>
+> without the sheet and the phone, nobody can open the backup, us included
 
 ### Plugins 🧱
 
