@@ -337,10 +337,9 @@ participant new_server
 mercury -> owner: intake: where should backups go? a storage service, or a drive kept elsewhere
 owner -> mercury: the choice
 mercury -> vulcan: hand off: the backup and recovery plan
-vulcan -> destination: open the account and the storage, with the owner's OK
-vulcan -> owner: back up this home there?
-owner -> vulcan: yes
-vulcan -> home_server: otium-backup: use this destination
+vulcan -> owner: walk through opening the storage account, and where to find its key
+vulcan -> home_server: propose the destination
+owner -> home_server: press the power button; on its page, type the key and say yes
 home_server -> destination: first backup, read a file back
 home_server -> owner: recovery sheet to print (QR and text); the phone keeps a copy
 loop every hour
