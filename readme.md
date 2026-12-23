@@ -227,7 +227,6 @@ participant phone
 
 == router ==
 user -> router: plug in
-router -> namecheap: here is my address (DDNS)
 router -> router: forward 80/443 to the home server
 alt CGNAT
     home_server -> home_server: a public IPv4 from the provider, else a WireGuard relay that ends here
@@ -236,6 +235,8 @@ end
 == home server ==
 user -> home_server: plug in
 home_server -> home_server: NixOS boots; each service makes its own secrets
+home_server -> router: this home's Wi-Fi and settings
+home_server -> namecheap: here is my address (DDNS)
 home_server -> lets_encrypt: a certificate per <service>.<domain>
 home_server -> home_server: make the owner's account in every service
 opt DGX Spark
@@ -253,7 +254,7 @@ home_server -> user: Mercury in Element: "all set"
 ```
 
 > the user only waits: certificates and app installs take a few minutes <br>
-> the router repeats the address update whenever the address changes
+> the server repeats the address update whenever the address changes
 
 ### Onboarding: interviews, then the daily loop 🎙️
 
