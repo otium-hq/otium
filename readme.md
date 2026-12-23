@@ -331,12 +331,18 @@ platform -> platform: a failed result halts the stage
 ```plantuml
 actor owner
 participant mercury
+participant vulcan
 participant home_server
 participant destination
 participant new_server
 
 mercury -> owner: intake: where should backups go? a storage service, or a drive kept elsewhere
-owner -> home_server: press the power button; on its page, enter the destination
+owner -> mercury: the choice
+mercury -> vulcan: hand off: the backup and recovery plan
+vulcan -> destination: open the account and the storage, with the owner's OK
+vulcan -> owner: back up this home there?
+owner -> vulcan: yes
+vulcan -> home_server: otium-backup: use this destination
 home_server -> destination: first backup, read a file back
 home_server -> owner: recovery sheet to print (QR and text); the phone keeps a copy
 loop every hour
