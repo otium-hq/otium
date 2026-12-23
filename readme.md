@@ -370,9 +370,12 @@ participant phone
 owner -> mercury: install <plugin repo>
 mercury -> plugin_repo: read the flake at a pinned commit
 plugin_repo --> mercury: its containers, skills for one agent, phone apps, accounts it needs
-mercury -> owner: what it runs and needs; full trust. install?
-owner -> mercury: yes
-mercury -> home_server: add the flake input, switch
+mercury -> owner: what it runs and needs; full trust. press the power button if you want it
+mercury -> home_server: propose the repo at that commit
+owner -> home_server: press the power button
+home_server -> owner: its page: the repo, the commit, what it will run
+owner -> home_server: tap Install
+home_server -> home_server: add the flake input, switch
 home_server -> home_server: pull its pinned images; each container makes its own secrets; a cert per <service>.<domain>
 home_server -> home_server: check every service, old and new
 alt a check fails
@@ -389,7 +392,7 @@ end
 mercury -> home_server: write the login, turn that service on
 opt it has phone apps
     home_server -> phone: ntfy: add its F-Droid repo
-    phone -> phone: setup installs the apps and writes their sign-ins (root)
+    phone -> phone: setup installs the apps and signs in
 end
 mercury -> owner: ready
 == later ==

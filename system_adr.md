@@ -159,7 +159,7 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §24. Plugins are Nix flakes: their containers, one agent's skills, and optional phone apps
 
-*Why.* One config system (§13): Nix declares a plugin's containers the same way it declares homecloud's own, so a plugin switches and rolls back like everything else on the home server. OTIUM lists no plugins, so the owner alone decides what runs, with full trust. Plugin updates wait for the owner's OK, because no staged rollout tests a third-party repo.
+*Why.* One config system (§13): Nix declares a plugin's containers the same way it declares homecloud's own, so a plugin switches and rolls back like everything else on the home server. OTIUM lists no plugins, so the owner alone decides what runs, with full trust. An agent can only propose a plugin: the yes is a press of the server's power button and a tap on its page, because an agent can be tricked into saying yes. Plugin updates wait for the owner's OK, because no staged rollout tests a third-party repo.
 *Rejected.* Umbrel-style compose stores (docker-compose next to Nix: a second config system). Agent skills only (the owner would run the services by hand).
 *Reopen if.* Plugin authors won't write the few lines of Nix that declare their containers.
 
