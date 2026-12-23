@@ -51,6 +51,7 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 ### §6.5. We build our own redactor
 
 *Why.* Principle 2 puts a redactor on every hosted turn, so it has to be fast, keep the context clean, and put the real values back exactly; none we tried did all three.
+*Bar.* Zero leaks for what it knows about the family and for a published list of formats (cards, bank accounts, IDs, phones, keys), each with its own test. For other formats and names it has never seen, we publish the miss rate: no redactor can promise zero there.
 *Rejected.* Hosted, unredacted (breaks principle 2). Presidio as the redactor (polluted the context, slowed turns).
 *Reopen if.* Someone makes a better redactor.
 
