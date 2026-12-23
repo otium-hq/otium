@@ -162,11 +162,11 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* Umbrel-style compose stores (docker-compose next to Nix: a second config system). Agent skills only (the owner would run the services by hand).
 *Reopen if.* Plugin authors won't write the few lines of Nix that declare their containers.
 
-### §25. Services run as containers, declared by Nix
+### §25. Apps run as containers; Caddy and the databases run as systemd services; Nix declares both
 
-*Why.* Containers are isolated and easy to debug (`docker logs`, `docker exec`), and nearly every self-hosted app ships an image. Nix declares them, so they still switch and roll back with the rest of the system (§13).
-*Rejected.* Native NixOS modules (harder for us to debug). Docker Compose next to Nix (two config systems).
-*Reopen if.* A service we need ships no container image.
+*Why.* Containers are isolated and easy to debug (`docker logs`, `docker exec`), and nearly every self-hosted app ships an image. Caddy, Postgres and Redis are plumbing the apps share, and NixOS's own modules run them as systemd services: one Postgres and one Redis to upgrade and back up, not one per app. Nix declares all of it, so it switches and rolls back with the rest of the system (§13); the data itself doesn't roll back.
+*Rejected.* Apps as native NixOS modules (harder for us to debug). A database container per app (each one upgraded and backed up on its own). Docker Compose next to Nix (two config systems).
+*Reopen if.* An app we need ships no container image, or can't use the shared Postgres or Redis.
 
 ### §26. Delivery is static files on S3 and CloudFront, declared in OpenTofu; builds stay on our build host
 
