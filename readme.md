@@ -15,7 +15,7 @@ Minerva (mind), Atlas (body) and Vulcan (engineer).
 The goal: a post-scarcity mono-app that handles the busy work of your life and maximizes your leisure.
 
 1. **You own the agent and your data.** The canonical copy lives with you, exportable and deletable. The agent never works against you.
-2. **Nothing personal reaches a model provider unredacted** unless you opt in.
+2. **Personal details are redacted before a model provider sees them**, unless you opt out ([how well](system_adr.md#65-we-build-our-own-redactor)).
 3. **No closed part is load-bearing.** Anything closed can be swapped out without losing your data or your agent.
 4. **OTIUM takes money only from the user.**
 5. **Everything OTIUM writes is open source** (AGPL-3.0).
