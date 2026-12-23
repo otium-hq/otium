@@ -7,7 +7,8 @@ The team follows the architecture. Each role is one speciality, and each instanc
 | instance | repos |
 |---|---|
 | 📐 system-architect | otium, research |
-| 🧔 devops-engineer-1 | homecloud, dotfiles, `host/` in platform |
+| 🧔 devops-engineer-1 | dotfiles, `host/` in platform |
+| 🧔 devops-engineer-2 | homecloud |
 | 🛠️ os-engineer-1 | rom, launcher3 |
 | ⚙️ backend-engineer-1 | platform |
 | 🤖 android-engineer-1 | setup, ntfy-android |
@@ -28,7 +29,8 @@ At most five agents run at once: the system-architect and four others. When one 
 
 | # | instance | waits for | first job |
 |---|---|---|---|
-| 1 | 🧔 devops-engineer-1 | — | the homecloud image passes its NixOS test in a VM · phone sign-up |
+| 1 | 🧔 devops-engineer-1 | — | the build host runs NixOS, and every pipeline is green on it |
+| 1 | 🧔 devops-engineer-2 | — | the homecloud image passes its NixOS test in a VM · phone sign-up |
 | 2 | 🛠️ os-engineer-1 | — | signed Fairphone builds with updates over the air and KernelSU · then the overnight run for every other device |
 | 3 | 🤖 android-engineer-1 | — | the first-boot wizard |
 | 4 | ⚙️ backend-engineer-1 | — | the order station · the update server with staged rollouts and the device list |
@@ -45,6 +47,6 @@ product-manager-1, graphic-designer-1 and industrial-designer-1 work with the ow
 ## Rules
 
 - One owner per repo, except `e2e/` and `host/` in platform.
-- Peers message each other's sessions directly about the contract they share, like devops-engineer-1 and android-engineer-1 on sign-up. The system-architect steps in only when a contract changes.
+- Peers message each other's sessions directly about the contract they share, like devops-engineer-2 and android-engineer-1 on sign-up. The system-architect steps in only when a contract changes.
 - A message for an instance that isn't running goes to the system-architect.
 - A second instance of a speciality takes a slot only when its first instance is the bottleneck.
