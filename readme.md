@@ -156,6 +156,7 @@ music_assistant -- snapserver: tcp
 snapclient -u- snapserver: tcp
 ```
 
+> llama_cpp: on the DGX Spark, or on a home server with enough memory; homes with neither use model_provider <br>
 > media: jellyfin, navidrome, audiobookshelf <br>
 > life: paperless, synapse, radicale <br>
 > model_provider: each family's hosted sibling, behind the redactor <br>
