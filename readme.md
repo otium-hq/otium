@@ -466,6 +466,8 @@ synapse -> user: notify
 - `tv-launcher`, `watch`, `setup`, `openclaw-android`, `ntfy-android` 🤖 — phone apps built on `rom`
 - `pay-server`, `pay-client` 💳 — pay path
 
+> the white and walnut sets' silver server case is Framework's own, painted: [finishing guide](silver-case/case_finishing.md)
+
 ### Hard forks we maintain
 
 - `launcher3` — LineageOS launcher
