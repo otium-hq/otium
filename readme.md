@@ -108,7 +108,6 @@ rectangle framework_homelab #line.dashed {
       rectangle music_assistant
       queue snapserver
       rectangle speech
-      collections media
       collections life
       rectangle matter_server
       rectangle pay_server
@@ -143,7 +142,6 @@ redactor -u- model_provider: https
 laptop_node -u- openclaw_gateway: wss
 phone_node -u- openclaw_gateway: wss
 caddy -- home_assistant: http
-caddy -- media: http
 caddy -- wger: http
 caddy -- life: http
 caddy -- pay_server: http
@@ -158,7 +156,7 @@ snapclient -u- snapserver: tcp
 
 > ai_server: a DGX Spark today <br>
 > llama_cpp: on the AI server, or on a home server with enough memory; homes with neither use model_provider <br>
-> media: jellyfin, navidrome, audiobookshelf <br>
+> movies, music and audiobook servers come as plugins <br>
 > life: paperless, synapse, radicale <br>
 > model_provider: each family's hosted sibling, behind the redactor <br>
 > third_party_apis: plaid, twilio, privacy, pangram, private_email, bandsintown, ticketmaster
@@ -412,7 +410,7 @@ participant speech
 participant openclaw
 participant llama_cpp
 participant doordash
-participant jellyfin
+participant "jellyfin (plugin)" as jellyfin
 participant music_assistant
 
 == simple command ==
@@ -432,7 +430,7 @@ openclaw -> llama_cpp: plan from memory (tastes)
 openclaw -> doordash: browser: order favorite thai dish
 openclaw -> jellyfin: queue ong bak
 openclaw -> home_assistant: lights warm + dim
-openclaw -> music_assistant: play thai spa (navidrome)
+openclaw -> music_assistant: play thai spa
 openclaw -> home_assistant: reply "movie night is set"
 home_assistant -> speech: tts
 speech -> voice_pe: audio

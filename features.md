@@ -10,7 +10,7 @@ What OTIUM matches or beats in the Apple and Google ecosystems. Parity is the fl
 | 4 | Browser, passwords, passkeys | Safari, Passwords | Chrome, Password Manager | Mercury manages OTIUM apps only | |
 | 5 | Notifications (high signal, follows you) | Focus | — | OTIUM ntfy + decision model + presence routing | ✓ |
 | 6 | Maps, navigation, car, crowd traps | Maps, CarPlay | Maps, Waze, Android Auto | CoMaps fork + Nostr reports | |
-| 7 | Music, podcasts, audiobooks | Music, Podcasts, Books | YouTube Music, Play Books | Navidrome + Music Assistant + Audiobookshelf | |
+| 7 | Music, podcasts, audiobooks | Music, Podcasts, Books | YouTube Music, Play Books | Music Assistant; Navidrome and Audiobookshelf as plugins | |
 | 8 | Voice assistant (wake word per agent, earbud tap) | Siri | Gemini | OTIUM agents | ✓ |
 | 9 | Email | Mail | Gmail | K-9 Mail; NeoMutt on laptop | |
 | 10 | Hide my email | Hide My Email | — | OTIUM aliases on the home domain, Mercury fills the forms | ✓ |
