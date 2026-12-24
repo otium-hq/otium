@@ -312,6 +312,7 @@ participant platform
 participant home_server
 participant router
 participant phone
+participant "f-droid.org" as f_droid_org
 
 gitlab -> platform: release: signed home cloud image, router images, phone OTA, APKs
 platform -> platform: stage it: 1% → 10% → 50% → 100% of homes
@@ -322,11 +323,13 @@ home_server -> platform: result (version, pass or which service failed; anonymou
 phone -> platform: a newer OTA for me?
 phone -> phone: install to the other slot, reboot (reverts if it won't boot)
 phone -> platform: result (version, pass or fail)
-phone -> platform: F-Droid: newer app versions
+phone -> platform: F-Droid: newer versions of our apps, installed silently
+phone -> f_droid_org: F-Droid: newer versions of the others, installed silently
 platform -> platform: a failed result halts the stage
 ```
 
 > platform: ota.otium.run and fdroid.otium.run <br>
+> F-Droid only updates silently what it's the installer of, so setup installs every app in F-Droid's name <br>
 > NVIDIA updates its own firmware
 
 ### Backup 🛟
