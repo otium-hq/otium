@@ -208,11 +208,16 @@ us -> namecheap: api: make their account (their real details)
 us -> namecheap: api: buy the name
 us -> namecheap: browser agent: DDNS on, read the password
 us -> devices: script: flash and pair them (the name, DDNS password, one-time enrol token)
+opt watch
+    us -> devices: manual: finish the watch's setup on our Google phone
+    us -> devices: script: install the OTIUM watch app, pair the watch with their phone
+end
 us -> user: manual: ship
 namecheap -> user: api: reset link, set your password, accept the terms
 ```
 
-> devices: router, home server, phone, AI server (optional)
+> devices: router, home server, phone, AI server (optional), watch (optional) <br>
+> a new Samsung watch stays locked until a phone with Google services sets it up, and ours has microG; a factory reset locks it again
 
 ### Onboarding: plug in 🔌
 
