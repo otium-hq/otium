@@ -522,5 +522,5 @@ synapse -> user: notify
 ### Forks we carry until upstream merges our change
 
 - `wger-react` — wger's web UI: body composition metric types
-- `openscale-sync` — goal: the phone sends every scale reading to wger, not just weight
+- `openscale-sync` — goal: the phone sends every scale and blood pressure cuff reading to wger, not just weight
 
