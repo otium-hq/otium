@@ -21,7 +21,7 @@ The team follows the architecture. Each role is one speciality, and each instanc
 | 🖥️ frontend-engineer-1 | wger-react |
 | 🧭 product-manager-1 | the vision and the website's copy |
 | 🎨 graphic-designer-1 | brand, the website's visuals |
-| 🪑 industrial-designer-1 | desktop-tiles, speaker-base, phone-case |
+| 🪑 industrial-designer-1 | hardware |
 
 ## Order
 

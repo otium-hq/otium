@@ -519,17 +519,13 @@ synapse -> user: notify
 - `model-router` 🧭 — picks the model, logs every attempt
 - `platform` 🏗️ — our build host and delivery (S3 + CloudFront)
 - `website` 🌐 — otium.run: the vision and the order form
-- `desktop-tiles` 🪑 — walnut front tiles for the Framework Desktop; the black and white sets use Framework's own black and gray ones
-- `speaker-base` 🪑 — the base that makes the Edifier D32 and the puck one unit
-- `phone-case` 🪑 — the Fairphone 6 case
+- `hardware` 🪑 — everything we make or finish ourselves: walnut tiles, the server's painted case, the TV streamer's case, the speaker base, the phone case
 - `rom` 📱 — Otium mobile OS: LineageOS + microG fork
 - `dotfiles` 🐚 — laptop
 - `agents` 🦞 — OpenClaw agent workspaces + skills
 - `openclaw-designer` 🖌️ — design agent for Open Design
 - `tv-launcher`, `watch`, `setup`, `openclaw-android`, `ntfy-android` 🤖 — phone apps built on `rom`
 - `pay-server`, `pay-client` 💳 — pay path
-
-> the white and walnut sets' silver server case is Framework's own, painted: [finishing guide](silver-case/case_finishing.md)
 
 ### Hard forks we maintain
 
