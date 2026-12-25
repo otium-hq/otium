@@ -519,7 +519,7 @@ synapse -> user: notify
 - `model-router` 🧭 — picks the model, logs every attempt
 - `platform` 🏗️ — our build host and delivery (S3 + CloudFront)
 - `website` 🌐 — otium.run: the vision and the order form
-- `desktop-tiles` 🪑 — black, white and walnut front tiles for the Framework Desktop
+- `desktop-tiles` 🪑 — walnut front tiles for the Framework Desktop; the black and white sets use Framework's own black and gray ones
 - `speaker-base` 🪑 — the base that makes the Edifier D32 and the puck one unit
 - `phone-case` 🪑 — the Fairphone 6 case
 - `rom` 📱 — Otium mobile OS: LineageOS + microG fork
