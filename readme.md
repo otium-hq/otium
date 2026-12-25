@@ -159,7 +159,7 @@ snapclient -u- snapserver: tcp
 > movies, music and audiobook servers come as plugins <br>
 > life: paperless, synapse, radicale <br>
 > model_provider: each family's hosted sibling, behind the redactor <br>
-> third_party_apis: plaid, twilio, privacy, pangram, private_email, bandsintown, ticketmaster
+> third_party_apis: plaid, twilio, privacy, pangram, private_email, ticketmaster
 
 ## OpenClaw 🦞
 
