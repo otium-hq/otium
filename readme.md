@@ -272,13 +272,26 @@ participant mind
 participant body
 database your_data
 
-== assistant: chore handover ==
-assistant -> user: the order says Joe. What should I call you?
+== assistant: the first minutes ==
+assistant -> user: your home is ready. The order says Joe, is that what I should call you?
 user --> assistant: a name; every app shows it, the login stays
-assistant -> user: what should I take over?
-user --> assistant: chores, accounts, details
-assistant -> your_data: save prompt + memory + vault
+assistant -> user: what's one thing you don't want to forget this week?
+user --> assistant: a thing and a time
+assistant -> your_data: set the reminder
+assistant -> user: what takes up most of your time: mail, calendar, bills, calls?
+user --> assistant: one of them; start with that one only
+assistant -> your_data: save prompt + memory
 
+== day 2 and 3, "later" is always fine ==
+assistant -> user: where should backups go?
+assistant -> user: want me to answer the calls you miss?
+
+== the first time a task needs a paid service (Twilio, Pangram, ...) ==
+assistant -> user: what it's for, what it costs, what the sign-up asks for
+user -> user: open the account in their own name
+user -> your_data: type the key into the home, never into the chat
+
+== during week 1, one coach at a time ==
 == mind ==
 mind -> assistant: read the basics
 mind -> user: your framework, or build one
@@ -306,7 +319,8 @@ end
 ```
 
 > open: where your_data lives · open: what the mind coach does in a crisis <br>
-> what you choose makes more things obvious over time
+> what you choose makes more things obvious over time <br>
+> the first time a kind of task spends money or sends something in your name, the assistant asks; after "always do this" it just does it
 
 ### Updates 🔄
 
