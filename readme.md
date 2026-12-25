@@ -271,6 +271,8 @@ participant body
 database your_data
 
 == assistant: chore handover ==
+assistant -> user: the order says Joe. What should I call you?
+user --> assistant: a name; every app shows it, the login stays
 assistant -> user: what should I take over?
 user --> assistant: chores, accounts, details
 assistant -> your_data: save prompt + memory + vault
@@ -342,7 +344,7 @@ participant home_server
 participant destination
 participant new_server
 
-mercury -> owner: intake: where should backups go? a storage service, or a drive kept elsewhere
+mercury -> owner: intake: where should backups go? an online service (every hour by itself, a monthly bill), or a drive you keep elsewhere (no bill, as fresh as your last visit)
 owner -> mercury: the choice
 mercury -> vulcan: hand off: the backup and recovery plan
 vulcan -> owner: walk through opening the storage account, and where to find its key
@@ -352,6 +354,9 @@ home_server -> destination: first backup, read a file back
 home_server -> owner: recovery sheet to print (QR and text); the phone keeps a copy
 loop every hour
     home_server -> destination: restic: what changed, while every app runs
+end
+opt a drive kept elsewhere
+    mercury -> owner: every month: bring the drive, plug it in, take it back
 end
 opt backups stop
     home_server -> owner: one message: since when, and why
