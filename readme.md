@@ -203,6 +203,7 @@ user -> website: search for a name
 website -> namecheap: api: available? price?
 namecheap --> website: yes, $__
 user -> website: pick hardware + that name, internet provider + plan, pay once
+website -> user: your login: joe (from the first name; change it now or never)
 website -> us: new order
 us -> namecheap: api: make their account (their real details)
 us -> namecheap: api: buy the name
@@ -217,6 +218,7 @@ namecheap -> user: api: reset link, set your password, accept the terms
 ```
 
 > devices: router, home server, phone, AI server (optional), watch (optional) <br>
+> no form asks for a password: the home server makes one per app, and the phone signs itself in <br>
 > a new Samsung watch stays locked until a phone with Google services sets it up, and ours has microG; a factory reset locks it again
 
 ### Onboarding: plug in 🔌
