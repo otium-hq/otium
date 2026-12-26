@@ -64,7 +64,6 @@ rectangle phone_apps #line.dashed {
 rectangle pay_path #line.dashed {
     rectangle pay_server
     rectangle pay_client
-    rectangle emvpt
     rectangle catima
 }
 
@@ -533,7 +532,6 @@ synapse -> user: notify
 - `wger` — workout and body metrics
 - `epub-audiobook` — epub to audiobook
 - `catima` — loyalty cards, plus the pay wallet
-- `emvpt` — EMV card emulation for the pay path
 - `hastty` — Home Assistant dashboards in the terminal
 
 ### Forks we carry until upstream merges our change

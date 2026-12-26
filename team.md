@@ -14,7 +14,7 @@ The team follows the architecture. Each role is one speciality, and each instanc
 | 🤖 android-engineer-1 | setup, ntfy-android |
 | 🧠 ml-engineer-1 | model-router |
 | 🧪 qa-engineer-1 | `e2e/` in platform |
-| ⚙️ backend-engineer-2 | pay-server, emvpt, wger, openscale-sync, epub-audiobook, hastty |
+| ⚙️ backend-engineer-2 | pay-server, wger, openscale-sync, epub-audiobook, hastty |
 | 🤖 android-engineer-2 | pay-client, watch, tv-launcher, catima, openclaw-android |
 | 💬 prompt-engineer-1 | agents, openclaw-designer |
 | 🌐 website-developer-1 | website |
