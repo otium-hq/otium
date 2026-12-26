@@ -31,13 +31,31 @@ When they collide: feature parity, then open and hackable.
 ## Implementation Graph 🕸️
 
 ```plantuml
-rectangle templates
-
-rectangle brand
-rectangle homecloud
 rectangle model_router
-rectangle platform
+rectangle homecloud
+rectangle launcher3
+rectangle brand
+
+rectangle agents
+rectangle rom
+
+rectangle agent_apps #line.dashed {
+    rectangle openclaw_designer
+    rectangle wger
+    rectangle epub_audiobook
+}
+
+rectangle phone_apps #line.dashed {
+    rectangle mercury
+    rectangle setup
+    rectangle watch
+    rectangle tv_launcher
+    rectangle openclaw_android
+    rectangle ntfy_android
+}
+
 rectangle website
+rectangle dotfiles
 
 rectangle parts #line.dashed {
     rectangle desktop_tiles
@@ -47,53 +65,41 @@ rectangle parts #line.dashed {
     rectangle phone_case
 }
 
-rectangle dotfiles
-rectangle rom
-rectangle launcher3
-rectangle agents
-rectangle openclaw_designer
-rectangle wger
-rectangle epub_audiobook
-
-rectangle phone_apps #line.dashed {
-    rectangle tv_launcher
-    rectangle watch
-    rectangle mercury
-    rectangle setup
-    rectangle openclaw_android
-    rectangle ntfy_android
-}
-
 rectangle pay_path #line.dashed {
     rectangle pay_server
     rectangle pay_client
     rectangle catima
 }
 
+rectangle platform
 cloud temporary_forks
 
-templates -d- brand
-brand -d- website
-templates -d- parts
-brand -d- parts
-templates -d- homecloud
-templates -d- model_router
-templates -d- platform
-templates -d- pay_path
-brand -d- dotfiles
-brand -d- rom
-launcher3 -d- rom
-homecloud -d- agents
 model_router -d- agents
-agents -d- openclaw_designer
-agents -d- wger
-agents -d- epub_audiobook
-rom -d- phone_apps
+homecloud -d- agents
 homecloud -d- mercury
+launcher3 -d- rom
+brand -d- rom
+brand -d- website
+brand -d- dotfiles
+brand -d- parts
+agents -d- agent_apps
+rom -d- phone_apps
 mercury -d- setup
+
+openclaw_designer -[hidden]d- wger
+wger -[hidden]d- epub_audiobook
+watch -[hidden]d- tv_launcher
+setup -[hidden]d- openclaw_android
+tv_launcher -[hidden]d- ntfy_android
+desktop_tiles -[hidden]d- server_case
+server_case -[hidden]d- tv_case
+tv_case -[hidden]d- speaker_base
+speaker_base -[hidden]d- phone_case
+pay_server -[hidden]d- pay_client
+pay_client -[hidden]d- catima
 ```
 
-> gray = hard fork we maintain · top is built first · each repo needs the ones above it
+> top is built first · each repo needs the ones above it
 
 ## Components 🧩
 
