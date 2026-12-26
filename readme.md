@@ -7,8 +7,8 @@
 *Live leisurely.*
 
 A self-hosted, open-source lifestyle ecosystem with one AI brain, built on OpenClaw 🦞. It routes work
-between local and paid models and handles home, health, media and adulting through five agents: Mercury (assistant), Janus (front desk),
-Minerva (mind), Atlas (body) and Vulcan (engineer).
+between local and paid models and handles home, health, media and adulting through six agents: Mercury (assistant), Janus (front desk),
+Minerva (mind), Atlas (body), Fiscus (finance) and Vulcan (engineer).
 
 ## Principles
 
@@ -56,6 +56,7 @@ rectangle epub_audiobook
 rectangle phone_apps #line.dashed {
     rectangle tv_launcher
     rectangle watch
+    rectangle mercury
     rectangle setup
     rectangle openclaw_android
     rectangle ntfy_android
@@ -86,6 +87,8 @@ agents -d- openclaw_designer
 agents -d- wger
 agents -d- epub_audiobook
 rom -d- phone_apps
+homecloud -d- mercury
+mercury -d- setup
 ```
 
 > gray = hard fork we maintain · top is built first · each repo needs the ones above it
@@ -130,6 +133,8 @@ rectangle framework_laptop #line.dashed {
 }
 
 rectangle fairphone #line.dashed {
+    rectangle mercury
+    rectangle element
     rectangle phone_node
 }
 
@@ -140,6 +145,10 @@ openclaw_gateway -r- redactor
 redactor -u- model_provider: https
 laptop_node -u- openclaw_gateway: wss
 phone_node -u- openclaw_gateway: wss
+mercury -u- caddy: matrix
+element -u- caddy: matrix
+openclaw_gateway -- life: matrix
+openclaw_gateway -- speech: http
 caddy -- home_assistant: http
 caddy -- wger: http
 caddy -- life: http
@@ -157,6 +166,8 @@ snapclient -u- snapserver: tcp
 > llama_cpp: on the AI server, or on a home server with enough memory; homes with neither use model_provider <br>
 > movies, music and audiobook servers come as plugins <br>
 > life: paperless, synapse, radicale <br>
+> mercury: the phone's default assistant, a quick way into the owner's chat with Mercury; it only speaks Matrix, so the agent behind it can be swapped <br>
+> phone_node: lets Mercury control the phone, with root <br>
 > model_provider: each family's hosted sibling, behind the redactor <br>
 > third_party_apis: plaid, twilio, privacy, pangram, private_email, ticketmaster
 
@@ -167,6 +178,7 @@ rectangle openclaw #line.dashed {
     rectangle assistant
     rectangle mind
     rectangle body
+    rectangle finance
     rectangle engineer
     rectangle frontdesk
 }
@@ -179,11 +191,13 @@ assistant -u- redactor
 redactor -u- model_provider: https
 assistant -d- mind
 assistant -d- body
+assistant -d- finance
 assistant -d- engineer
 frontdesk -u- assistant: call report
 ```
 
-> tools: exec, browser, ha, nodes <br>
+> tools: exec, browser, ha, nodes; new ones are MCP servers, so another agent can use them <br>
+> time zones and the owner's OK for money are code, not a prompt <br>
 > skills: calendar, phone, concerts, email, plaid, privacy, pangram, audiobook, wger <br>
 > plugin: voice-call (inbound calls → frontdesk, no tools)
 
@@ -250,17 +264,46 @@ opt AI server
     home_server -> ai_server: route local models to it
 end
 
-== phone ==
-user -> phone: power on
+== phone, last ==
+user -> phone: power on: language, Wi-Fi, PIN, fingerprint
 phone -> home_server: enrol (one-time token)
 home_server --> phone: every app's sign-in, gateway pairing
-phone -> phone: setup installs the apps, signs each in, gives OpenClaw and the owner root
-phone -> home_server: OpenClaw node joins the gateway; ntfy push on
-home_server -> user: Mercury in Element: "all set"
+phone -> user: a progress screen covers the rest
+loop each app
+    phone -> phone: setup installs it and signs it in, under the cover
+end
+phone -> phone: Mercury becomes the default assistant
+phone -> phone: root for the phone's node and the owner
+phone -> home_server: the node joins the gateway; ntfy push on
+home_server -> user: Mercury says hello in Element
 ```
 
 > the user only waits: certificates and app installs take a few minutes <br>
+> the cover shows no secrets, lifts for calls and emergencies, and has its own Stop button; it says "Your passwords were created here. We never saw them." <br>
 > the server repeats the address update whenever the address changes
+
+### Talking to Mercury 💬
+
+```plantuml
+actor user
+participant mercury_app
+participant synapse
+participant agent
+participant element
+
+user -> mercury_app: hold power or swipe from a corner, then ask
+mercury_app -> synapse: a message in the owner's chat with Mercury
+synapse -> agent: new message
+agent -> synapse: the answer, whenever it's ready
+alt app still open
+    synapse -> mercury_app: the answer
+else closed, locked or offline
+    synapse -> element: a normal notification
+end
+```
+
+> one chat, two ways in: long tasks go on when the app is closed <br>
+> English and Spanish, typed or spoken; a spoken question gets a spoken answer
 
 ### Onboarding: interviews, then the daily loop 🎙️
 
@@ -271,15 +314,16 @@ participant mind
 participant body
 database your_data
 
-== assistant: the first minutes ==
-assistant -> user: your home is ready. The order says Joe, is that what I should call you?
+== assistant: the first minutes, "later" or "skip" is always fine ==
+assistant -> user: your home is ready. Is Joe what I should call you?
 user --> assistant: a name; every app shows it, the login stays
-assistant -> user: what's one thing you don't want to forget this week?
-user --> assistant: a thing and a time
-assistant -> your_data: set the reminder
-assistant -> user: what takes up most of your time: mail, calendar, bills, calls?
-user --> assistant: one of them; start with that one only
-assistant -> your_data: save prompt + memory
+assistant -> user: what do you keep putting off?
+assistant -> user: what does a good evening or weekend look like?
+assistant -> user: one follow-up question
+assistant -> your_data: save each answer
+assistant -> user: two or three small things I could do now
+user --> assistant: picks one
+assistant -> user: done
 
 == day 2 and 3, "later" is always fine ==
 assistant -> user: where should backups go?
@@ -290,7 +334,7 @@ assistant -> user: what it's for, what it costs, what the sign-up asks for
 user -> user: open the account in their own name
 user -> your_data: type the key into the home, never into the chat
 
-== during week 1, one coach at a time ==
+== the first time a topic needs a specialist, who goes on in a chat of their own ==
 == mind ==
 mind -> assistant: read the basics
 mind -> user: your framework, or build one
@@ -319,7 +363,7 @@ end
 
 > open: where your_data lives · open: what the mind coach does in a crisis <br>
 > what you choose makes more things obvious over time <br>
-> the first time a kind of task spends money or sends something in your name, the assistant asks; after "always do this" it just does it
+> the first time a kind of task spends money or sends something in your name, the assistant asks; after "always do this" it just does it, except with money: that needs the owner's OK every time
 
 ### Updates 🔄
 
@@ -523,6 +567,7 @@ synapse -> user: notify
 - `dotfiles` 🐚 — laptop
 - `agents` 🦞 — OpenClaw agent workspaces + skills
 - `openclaw-designer` 🖌️ — design agent for Open Design
+- `mercury` 🐦 — the phone's default assistant, over Matrix
 - `tv-launcher`, `watch`, `setup`, `openclaw-android`, `ntfy-android` 🤖 — phone apps built on `rom`
 - `pay-server`, `pay-client` 💳 — pay path
 
