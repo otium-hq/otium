@@ -41,6 +41,8 @@ rectangle website
 
 rectangle parts #line.dashed {
     rectangle desktop_tiles
+    rectangle server_case
+    rectangle tv_case
     rectangle speaker_base
     rectangle phone_case
 }
@@ -562,7 +564,7 @@ synapse -> user: notify
 - `model-router` 🧭 — picks the model, logs every attempt
 - `platform` 🏗️ — our build host and delivery (S3 + CloudFront)
 - `website` 🌐 — otium.run: the vision and the order form
-- `hardware` 🪑 — everything we make or finish ourselves: walnut tiles, the server's painted case, the TV streamer's case, the speaker base, the phone case
+- `parts` 🪑 — everything we make or finish ourselves: walnut tiles, the server's painted case, the TV streamer's case, the speaker base, the phone case
 - `rom` 📱 — Otium mobile OS: LineageOS + microG fork
 - `dotfiles` 🐚 — laptop
 - `agents` 🦞 — OpenClaw agent workspaces + skills
