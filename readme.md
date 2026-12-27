@@ -34,6 +34,7 @@ When they collide: feature parity, then open and hackable.
 rectangle model_router
 rectangle homecloud
 rectangle launcher3
+rectangle openclaw_android
 rectangle brand
 
 rectangle agents
@@ -50,7 +51,6 @@ rectangle phone_apps #line.dashed {
     rectangle setup
     rectangle watch
     rectangle tv_launcher
-    rectangle openclaw_android
     rectangle ntfy_android
 }
 
@@ -78,6 +78,7 @@ model_router -d- agents
 homecloud -d- agents
 homecloud -d- mercury
 launcher3 -d- rom
+openclaw_android -d- rom
 brand -d- rom
 brand -d- website
 brand -d- dotfiles
@@ -89,8 +90,7 @@ mercury -d- setup
 openclaw_designer -[hidden]d- wger
 wger -[hidden]d- epub_audiobook
 watch -[hidden]d- tv_launcher
-setup -[hidden]d- openclaw_android
-tv_launcher -[hidden]d- ntfy_android
+setup -[hidden]d- ntfy_android
 desktop_tiles -[hidden]d- server_case
 server_case -[hidden]d- tv_case
 tv_case -[hidden]d- speaker_base
@@ -576,7 +576,8 @@ synapse -> user: notify
 - `agents` 🦞 — OpenClaw agent workspaces + skills
 - `openclaw-designer` 🖌️ — design agent for Open Design
 - `mercury` 🐦 — the phone's default assistant, over Matrix
-- `tv-launcher`, `watch`, `setup`, `openclaw-android`, `ntfy-android` 🤖 — phone apps built on `rom`
+- `openclaw-android` 🦞 — lets Mercury control the phone; built into `rom`
+- `tv-launcher`, `watch`, `setup`, `ntfy-android` 🤖 — phone apps built on `rom`
 - `pay-server`, `pay-client` 💳 — pay path
 
 ### Hard forks we maintain
@@ -591,4 +592,3 @@ synapse -> user: notify
 
 - `wger-react` — wger's web UI: body composition metric types
 - `openscale-sync` — goal: the phone sends every scale and blood pressure cuff reading to wger, not just weight
-
