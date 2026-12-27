@@ -159,7 +159,7 @@ snapserver -d- snapclient: tcp
 > ai_server: a DGX Spark today <br>
 > llama_cpp: on the AI server, or on a home server with enough memory; homes with neither use model_provider <br>
 > movies, music and audiobook servers come as plugins <br>
-> apps: paperless, radicale, wger, pay_server, ntfy, fdroid <br>
+> apps: paperless, radicale, immich, wger, pay_server, ntfy, fdroid <br>
 > every web address in the home goes through caddy <br>
 > mercury: the phone's default assistant, a quick way into the owner's chat with Mercury; it only speaks Matrix, so the agent behind it can be swapped <br>
 > phone_node: lets Mercury control the phone, with root <br>
@@ -359,6 +359,34 @@ end
 > open: where your_data lives · open: what the mind coach does in a crisis <br>
 > what you choose makes more things obvious over time <br>
 > the first time a kind of task spends money or sends something in your name, the assistant asks; after "always do this" it just does it, except with money: that needs the owner's OK every time
+
+### Moving in 📦
+
+```plantuml
+actor user
+participant mercury
+participant old_accounts
+participant old_phone
+participant home_server
+participant phone
+
+user -> old_accounts: while waiting for the box: ask Google or Apple for an export
+== after the first chat, "later" is always fine ==
+mercury -> user: shall I bring your things over?
+user -> phone: the old mail account, in the mail app
+user -> home_server: the export
+home_server -> home_server: contacts and calendar into radicale
+home_server -> home_server: photos into immich, in the background
+user -> old_phone: export texts and calls (SMS Import/Export)
+old_phone -> phone: the file; import it
+mercury -> user: briefing: what's here, what's still coming
+```
+
+> copy, never move: the old accounts and the old phone stay as they are until the user says otherwise <br>
+> nothing passes through our servers <br>
+> by hand, app by app: two-factor codes, WhatsApp, banks, eSIM <br>
+> from an iPhone: iMessages can't move into the new phone's messages <br>
+> later: passwords and passkeys, files, old mail
 
 ### Updates 🔄
 
