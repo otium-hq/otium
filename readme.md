@@ -104,76 +104,63 @@ pay_client -[hidden]d- catima
 ## Components 🧩
 
 ```plantuml
-cloud third_party_apis
-cloud model_provider
-
-rectangle "router: ASUS ZenWiFi BT8 (white) or GL.iNet Flint 3 (black)" as router #line.dashed {
-  rectangle  openwrt
-}
-
-rectangle framework_homelab #line.dashed {
-    rectangle product {
-      rectangle caddy
-      rectangle home_assistant
-      rectangle music_assistant
-      queue snapserver
-      rectangle speech
-      collections life
-      rectangle matter_server
-      rectangle pay_server
-      rectangle wger
-      rectangle ntfy
-      rectangle fdroid
-      rectangle openclaw_gateway
-      rectangle redactor
-    }
-}
-
-rectangle "ai_server (optional)" as ai_server #line.dashed {
-    person llama_cpp
-}
-
-rectangle pi_zero #line.dashed {
-    rectangle snapclient
-}
-rectangle framework_laptop #line.dashed {
-    rectangle laptop_node
-}
-
 rectangle fairphone #line.dashed {
     rectangle mercury
     rectangle element
     rectangle phone_node
 }
+rectangle framework_laptop #line.dashed {
+    rectangle laptop_node
+}
+rectangle "router: ASUS BT8 or\nGL.iNet Flint 3" as router #line.dashed {
+    rectangle openwrt
+}
 
+rectangle framework_homelab #line.dashed {
+    rectangle synapse
+    rectangle openclaw_gateway
+    rectangle redactor
+    rectangle speech
+    rectangle home_assistant
+    rectangle matter_server
+    rectangle music_assistant
+    queue snapserver
+    collections apps
+}
+
+rectangle "ai_server (optional)" as ai_server #line.dashed {
+    person llama_cpp
+}
+rectangle pi_zero #line.dashed {
+    rectangle snapclient
+}
+cloud model_provider
+cloud third_party_apis
+
+mercury -d- synapse: matrix
+element -d- synapse: matrix
+phone_node -d- openclaw_gateway: wss
+laptop_node -d- openclaw_gateway: wss
+synapse -r- openclaw_gateway: matrix
+openclaw_gateway -d- apps: http
+openclaw_gateway -d- speech: http
+openclaw_gateway -d- home_assistant: http
+openclaw_gateway -d- redactor: http
 openclaw_gateway -d- llama_cpp: http
-openclaw_gateway -u- caddy: https
-openclaw_gateway -u- third_party_apis: https
-openclaw_gateway -r- redactor
-redactor -u- model_provider: https
-laptop_node -u- openclaw_gateway: wss
-phone_node -u- openclaw_gateway: wss
-mercury -u- caddy: matrix
-element -u- caddy: matrix
-openclaw_gateway -- life: matrix
-openclaw_gateway -- speech: http
-caddy -- home_assistant: http
-caddy -- wger: http
-caddy -- life: http
-caddy -- pay_server: http
-caddy -- fdroid: file
-caddy -- ntfy: http
-home_assistant -- speech: wyoming
-home_assistant -- music_assistant: http
-home_assistant -- matter_server: ws
-music_assistant -- snapserver: tcp
-snapclient -u- snapserver: tcp
+openclaw_gateway -d- third_party_apis: https
+redactor -d- model_provider: https
+home_assistant -l- speech: wyoming
+home_assistant -d- matter_server: ws
+home_assistant -d- music_assistant: http
+music_assistant -d- snapserver: tcp
+snapserver -d- snapclient: tcp
 ```
 
 > ai_server: a DGX Spark today <br>
 > llama_cpp: on the AI server, or on a home server with enough memory; homes with neither use model_provider <br>
 > movies, music and audiobook servers come as plugins <br>
-> life: paperless, synapse, radicale <br>
+> apps: paperless, radicale, wger, pay_server, ntfy, fdroid <br>
+> every web address in the home goes through caddy <br>
 > mercury: the phone's default assistant, a quick way into the owner's chat with Mercury; it only speaks Matrix, so the agent behind it can be swapped <br>
 > phone_node: lets Mercury control the phone, with root <br>
 > model_provider: each family's hosted sibling, behind the redactor <br>
