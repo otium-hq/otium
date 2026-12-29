@@ -107,7 +107,7 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §15. A home is reached over IPv4: its own public address, then one from its provider, then an optional WireGuard relay like Hoppy
 
-*Why.* The relay gives the home a real public address while TLS still ends at home, so the relay can't read traffic and swaps out easily. The tunnel ends on the server, where Nix declares it and can roll it back. IPv4 only, because Namecheap's dynamic DNS can't update IPv6; phones on IPv6-only networks still reach IPv4 through their carrier.
+*Why.* The relay gives the home a real public address while TLS still ends at home, so the relay can't read traffic and swaps out easily. The tunnel ends on the server, where Nix declares it and can roll it back. The relay is only the way in: what the home asks for itself takes its normal line, because relays limit monthly data. IPv4 only, because Namecheap's dynamic DNS can't update IPv6; phones on IPv6-only networks still reach IPv4 through their carrier.
 *Rejected.* IPv6 first (Namecheap's dynamic DNS is IPv4 only, and a second DNS provider means another account). Cloudflare Tunnel (Cloudflare ends TLS and reads everything). A relay we run (we'd be load-bearing). The tunnel on the router (it routes the whole household through the relay).
 *Reopen if.* Namecheap's dynamic DNS adds IPv6, or Hoppy-style relays disappear.
 
