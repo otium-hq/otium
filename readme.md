@@ -112,7 +112,7 @@ rectangle fairphone #line.dashed {
 rectangle framework_laptop #line.dashed {
     rectangle laptop_node
 }
-rectangle "router: ASUS BT8 or\nGL.iNet Flint 3" as router #line.dashed {
+rectangle router #line.dashed {
     rectangle openwrt
 }
 
@@ -155,11 +155,11 @@ home_assistant -d- music_assistant: http
 music_assistant -d- snapserver: tcp
 snapserver -d- snapclient: tcp
 ```
-
-> ai_server: a DGX Spark today <br>
+> router: ASUS BT8 or GL iNet Flint 3 <br>
+> ai_server: a DGX Spark, ASUS Ascent GX10 or Dell Pro Max with GB10 <br>
 > llama_cpp: on the AI server, or on a home server with enough memory; homes with neither use model_provider <br>
 > movies, music and audiobook servers come as plugins <br>
-> apps: paperless, radicale, immich, wger, pay_server, ntfy, fdroid <br>
+> apps: immich, paperless, radicale, wger, pay_server, ntfy, fdroid <br>
 > every web address in the home goes through caddy <br>
 > mercury: the phone's default assistant, a quick way into the owner's chat with Mercury; it only speaks Matrix, so the agent behind it can be swapped <br>
 > phone_node: lets Mercury control the phone, with root <br>
@@ -191,8 +191,7 @@ assistant -d- engineer
 frontdesk -u- assistant: call report
 ```
 
-> tools: exec, browser, ha, nodes; new ones are MCP servers, so another agent can use them <br>
-> time zones and the owner's OK for money are code, not a prompt <br>
+> tools: exec, browser, ha, nodes, amazon-cli, new ones are MCP servers, so another agent can use them <br>
 > skills: calendar, phone, concerts, email, plaid, privacy, pangram, audiobook, wger <br>
 > plugin: voice-call (inbound calls → frontdesk, no tools)
 
@@ -211,14 +210,14 @@ user -> website: search for a name
 website -> namecheap: api: available? price?
 namecheap --> website: yes, $__
 user -> website: pick hardware + that name, internet provider + plan, pay once
-website -> user: your login: joe (from the first name; change it now or never)
+website -> user: your login: joe (from the first name; permanent, but the name people see can change anytime)
 website -> us: new order
 us -> namecheap: api: make their account (their real details)
 us -> namecheap: api: buy the name
 us -> namecheap: browser agent: DDNS on, read the password
 us -> devices: script: flash and pair them (the name, DDNS password, one-time enrol token)
 opt watch
-    us -> devices: manual: finish the watch's setup on our Google phone
+    us -> devices: manual: finish the watch's setup with external google services
     us -> devices: script: install the OTIUM watch app, pair the watch with their phone
 end
 us -> user: manual: ship
@@ -322,23 +321,23 @@ assistant -> user: done
 
 == day 2 and 3, "later" is always fine ==
 assistant -> user: where should backups go?
-assistant -> user: want me to answer the calls you miss?
+assistant -> user: want me to screen all likely spam/scam calls?
 
 == the first time a task needs a paid service (Twilio, Pangram, ...) ==
 assistant -> user: what it's for, what it costs, what the sign-up asks for
-user -> user: open the account in their own name
+assistant -> user: open the sign-up in the home's browser; take over for the password and the card
 user -> your_data: type the key into the home, never into the chat
 
 == the first time a topic needs a specialist, who goes on in a chat of their own ==
 == mind ==
 mind -> assistant: read the basics
-mind -> user: your framework, or build one
+mind -> user: your framework/beliefs
 user --> mind: answers
 mind -> your_data: save prompt + memory
 
 == body ==
 body -> assistant: read the basics
-body -> user: values, goals, beliefs/framework
+body -> user: values and goals 
 user --> body: answers
 body -> your_data: save prompt + memory
 
@@ -356,7 +355,7 @@ else not obvious
 end
 ```
 
-> open: where your_data lives · open: what the mind coach does in a crisis <br>
+> Use SOUL.md and USER.md openclaw conventions<br>
 > what you choose makes more things obvious over time <br>
 > the first time a kind of task spends money or sends something in your name, the assistant asks; after "always do this" it just does it, except with money: that needs the owner's OK every time
 
@@ -398,11 +397,11 @@ participant router
 participant phone
 participant "f-droid.org" as f_droid_org
 
-gitlab -> platform: release: signed home cloud image, router images, phone OTA, APKs
-platform -> platform: stage it: 1% → 10% → 50% → 100% of homes
+gitlab -> platform: release: signed home cloud image, \nrouter images, phone OTA, APKs
+platform -> platform: stage it: our own home, then 1% → 10% → 50% → 100% of homes
 home_server -> platform: a newer home cloud release for me?
-home_server -> home_server: 3 to 5 am: copy the databases, reboot into it, check every service; on failure go back, data included
-home_server -> router: flash its new OpenWrt image, if the release changed it
+home_server -> home_server: 3 to 5 am: copy the databases,\nreboot into it, check every service; \non failure go back, data included
+home_server -> router: flash its new OpenWrt image, \nif the release changed it
 home_server -> platform: result (version, pass or which service failed; anonymous)
 phone -> platform: a newer OTA for me?
 phone -> phone: install to the other slot, reboot (reverts if it won't boot)
@@ -426,19 +425,22 @@ participant home_server
 participant destination
 participant new_server
 
-mercury -> owner: intake: where should backups go? an online service (every hour by itself, a monthly bill), or a drive you keep elsewhere (no bill, as fresh as your last visit)
-owner -> mercury: the choice
+mercury -> owner: shall I set up your backup? about $7 per TB a month, by itself; \nor a USB drive you keep elsewhere
+owner -> mercury: yes
 mercury -> vulcan: hand off: the backup and recovery plan
-vulcan -> owner: walk through opening the storage account, and where to find its key
-vulcan -> home_server: propose the destination
-owner -> home_server: press the power button; on its page, type the key and say yes
+vulcan -> destination: opens the sign-up in the home's browser
+owner -> destination: takes over for the password and the card
+vulcan -> home_server: the storage key, or the drive that's plugged in
 home_server -> destination: first backup, read a file back
-home_server -> owner: recovery sheet to print (QR and text); the phone keeps a copy
+home_server -> owner: chat: backups go here now; again if that ever changes
+home_server -> owner: recovery sheet: the phone keeps it; save a second copy \nin a password manager or with someone you trust
 loop every hour
     home_server -> destination: restic: what changed, while every app runs
 end
 opt a drive kept elsewhere
-    mercury -> owner: every month: bring the drive, plug it in, take it back
+    mercury -> owner: every month: time to fetch the drive
+    owner -> home_server: plug it in; the backup starts by itself
+    home_server -> owner: chat: done, you can take it away
 end
 opt backups stop
     home_server -> owner: one message: since when, and why
@@ -446,10 +448,11 @@ end
 == the server is gone ==
 owner -> new_server: plug it in, scan the recovery sheet
 new_server -> destination: fetch the newest backup
-new_server -> new_server: put the home's values and data back, start every app
+new_server -> new_server: put the home's values and data back, \nstart every app
 ```
 
 > history: 24 hourly, 30 daily, weekly for a year <br>
+> the storage service keeps deleted copies for 30 days, so nobody who gets the key can wipe the backup <br>
 > without the sheet and the phone, nobody can open the backup, us included
 
 ### Plugins 🧱
@@ -465,13 +468,13 @@ participant phone
 owner -> mercury: install <plugin repo>
 mercury -> plugin_repo: read the flake at a pinned commit
 plugin_repo --> mercury: its containers, skills for one agent, phone apps, accounts it needs
-mercury -> owner: what it runs and needs; full trust. press the power button if you want it
+mercury -> owner: what it runs and needs; full trust. \npress the power button if you want it
 mercury -> home_server: propose the repo at that commit
 owner -> home_server: press the power button
 home_server -> owner: its page: the repo, the commit, what it will run
 owner -> home_server: tap Install
 home_server -> home_server: add the flake input, switch
-home_server -> home_server: pull its pinned images; each container makes its own secrets; a cert per <service>.<domain>
+home_server -> home_server: pull its pinned images; \neach container makes its own secrets; \na cert per <service>.<domain>
 home_server -> home_server: check every service, old and new
 alt a check fails
     home_server -> home_server: roll back to the last generation
@@ -487,7 +490,7 @@ end
 mercury -> home_server: write the login, turn that service on
 opt it has phone apps
     home_server -> phone: ntfy: add its F-Droid repo
-    phone -> phone: setup installs the apps and signs in
+    phone -> phone: setup installs \nthe apps \nand signs in
 end
 mercury -> owner: ready
 == later ==

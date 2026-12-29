@@ -18,6 +18,8 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* Our own runtime.
 *Reopen if.* Upstream goes closed or stops taking our changes.
 
+### §1.5 Spending money requires the owner ok, as code not prompt
+
 ### §2. The phone runs LineageOS + microG, with KernelSU root
 
 *Why.* The agents need root to act on the phone. microG keeps apps that expect Google working without a Google account. LineageOS supports the Fairphone.
