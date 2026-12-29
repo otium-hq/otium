@@ -248,10 +248,11 @@ sequenceDiagram
     end
 
     Note over user,phone: phone, last
-    user ->> phone: power on: language, Wi-Fi, PIN, fingerprint
+    user ->> phone: power on: language, Wi-Fi
     user ->> phone: choose one password for the whole home
     phone ->> home_server: enrol (one-time token, the password)
     home_server ->> home_server: make the owner's account in every service, with that password
+    user ->> phone: meanwhile: PIN, fingerprint
     home_server -->> phone: every app's sign-in, gateway pairing
     phone ->> user: a progress screen covers the rest
     loop each app
