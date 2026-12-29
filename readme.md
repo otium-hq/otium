@@ -214,7 +214,7 @@ sequenceDiagram
 ```
 
 > devices: router, home server, phone, AI server (optional), watch (optional) <br>
-> no form asks for a password: the home server makes one per app, and the phone signs itself in <br>
+> the order form asks for no password: the owner chooses one on the phone, for every app in the home, and the phone signs itself in <br>
 > a new Samsung watch stays locked until a phone with Google services sets it up, and ours has microG; a factory reset locks it again
 
 ### Onboarding: plug in 🔌
@@ -242,7 +242,6 @@ sequenceDiagram
     home_server ->> router: this home's Wi-Fi and settings
     home_server ->> namecheap: here is my address (DDNS)
     home_server ->> lets_encrypt: a certificate per SERVICE.DOMAIN
-    home_server ->> home_server: make the owner's account in every service
     opt AI server
         user ->> ai_server: plug in
         home_server ->> ai_server: route local models to it
@@ -250,7 +249,9 @@ sequenceDiagram
 
     Note over user,phone: phone, last
     user ->> phone: power on: language, Wi-Fi, PIN, fingerprint
-    phone ->> home_server: enrol (one-time token)
+    user ->> phone: choose one password for the whole home
+    phone ->> home_server: enrol (one-time token, the password)
+    home_server ->> home_server: make the owner's account in every service, with that password
     home_server -->> phone: every app's sign-in, gateway pairing
     phone ->> user: a progress screen covers the rest
     loop each app
@@ -263,7 +264,9 @@ sequenceDiagram
 ```
 
 > the user only waits: certificates and app installs take a few minutes <br>
-> the cover shows no secrets, lifts for calls and emergencies, and has its own Stop button; it says "Your passwords were created here. We never saw them." <br>
+> the cover shows no secrets, lifts for calls and emergencies, and has its own Stop button; it says "Your password stays in your home. We never see it." <br>
+> the home keeps the password for apps that join later, readable by root only; changing it changes it everywhere and signs out every device <br>
+> each service still makes its own keys for talking to the others: nobody types or sees those <br>
 > the server repeats the address update whenever the address changes
 
 ### Talking to Mercury 💬
