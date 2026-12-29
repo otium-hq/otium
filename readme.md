@@ -30,130 +30,115 @@ When they collide: feature parity, then open and hackable.
 # Diagrams
 ## Implementation Graph 🕸️
 
-```plantuml
-rectangle model_router
-rectangle homecloud
-rectangle launcher3
-rectangle openclaw_android
-rectangle brand
+```mermaid
+flowchart LR
+    model_router --> agents
+    homecloud --> agents
+    homecloud --> mercury
 
-rectangle agents
-rectangle rom
+    launcher3 --> rom
+    openclaw_android --> rom
+    brand --> rom
 
-rectangle agent_apps #line.dashed {
-    rectangle openclaw_designer
-    rectangle wger
-    rectangle epub_audiobook
-}
+    brand --> website
+    brand --> dotfiles
+    brand --> parts
 
-rectangle phone_apps #line.dashed {
-    rectangle mercury
-    rectangle setup
-    rectangle watch
-    rectangle tv_launcher
-    rectangle ntfy_android
-}
+    agents --> agent_apps
+    rom --> phone_apps
+    mercury --> setup
 
-rectangle website
-rectangle dotfiles
+    platform
+    temporary_forks
 
-rectangle parts #line.dashed {
-    rectangle desktop_tiles
-    rectangle server_case
-    rectangle tv_case
-    rectangle speaker_base
-    rectangle phone_case
-}
+    subgraph agent_apps
+        openclaw_designer
+        wger
+        epub_audiobook
+    end
 
-rectangle pay_path #line.dashed {
-    rectangle pay_server
-    rectangle pay_client
-    rectangle catima
-}
+    subgraph phone_apps
+        mercury
+        setup
+        watch
+        tv_launcher
+        ntfy_android
+    end
 
-rectangle platform
-cloud temporary_forks
+    subgraph parts
+        desktop_tiles
+        server_case
+        tv_case
+        speaker_base
+        phone_case
+    end
 
-model_router -d- agents
-homecloud -d- agents
-homecloud -d- mercury
-launcher3 -d- rom
-openclaw_android -d- rom
-brand -d- rom
-brand -d- website
-brand -d- dotfiles
-brand -d- parts
-agents -d- agent_apps
-rom -d- phone_apps
-mercury -d- setup
-
-openclaw_designer -[hidden]d- wger
-wger -[hidden]d- epub_audiobook
-watch -[hidden]d- tv_launcher
-setup -[hidden]d- ntfy_android
-desktop_tiles -[hidden]d- server_case
-server_case -[hidden]d- tv_case
-tv_case -[hidden]d- speaker_base
-speaker_base -[hidden]d- phone_case
-pay_server -[hidden]d- pay_client
-pay_client -[hidden]d- catima
+    subgraph pay_path
+        pay_server
+        pay_client
+        catima
+    end
 ```
 
-> top is built first · each repo needs the ones above it
+> left is built first · each repo needs the ones its arrows come from
 
 ## Components 🧩
 
-```plantuml
-rectangle fairphone #line.dashed {
-    rectangle mercury
-    rectangle element
-    rectangle phone_node
-}
-rectangle framework_laptop #line.dashed {
-    rectangle laptop_node
-}
-rectangle router #line.dashed {
-    rectangle openwrt
-}
+```mermaid
+flowchart TD
+    subgraph fairphone
+        mercury
+        element
+        phone_node
+    end
 
-rectangle framework_homelab #line.dashed {
-    rectangle synapse
-    rectangle openclaw_gateway
-    rectangle redactor
-    rectangle speech
-    rectangle home_assistant
-    rectangle matter_server
-    rectangle music_assistant
-    queue snapserver
-    collections apps
-}
+    subgraph framework_laptop
+        laptop_node
+    end
 
-rectangle "ai_server (optional)" as ai_server #line.dashed {
-    person llama_cpp
-}
-rectangle pi_zero #line.dashed {
-    rectangle snapclient
-}
-cloud model_provider
-cloud third_party_apis
+    subgraph router
+        openwrt
+    end
 
-mercury -d- synapse: matrix
-element -d- synapse: matrix
-phone_node -d- openclaw_gateway: wss
-laptop_node -d- openclaw_gateway: wss
-synapse -r- openclaw_gateway: matrix
-openclaw_gateway -d- apps: http
-openclaw_gateway -d- speech: http
-openclaw_gateway -d- home_assistant: http
-openclaw_gateway -d- redactor: http
-openclaw_gateway -d- llama_cpp: http
-openclaw_gateway -d- third_party_apis: https
-redactor -d- model_provider: https
-home_assistant -l- speech: wyoming
-home_assistant -d- matter_server: ws
-home_assistant -d- music_assistant: http
-music_assistant -d- snapserver: tcp
-snapserver -d- snapclient: tcp
+    subgraph framework_homelab
+        synapse
+        openclaw_gateway
+        redactor
+        speech
+        home_assistant
+        matter_server
+        music_assistant
+        snapserver
+        apps
+    end
+
+    subgraph ai_server ["ai_server (optional)"]
+        llama_cpp
+    end
+
+    subgraph pi_zero
+        snapclient
+    end
+
+    mercury -- matrix --> synapse
+    element -- matrix --> synapse
+    phone_node -- wss --> openclaw_gateway
+    laptop_node -- wss --> openclaw_gateway
+
+    synapse -- matrix --> openclaw_gateway
+    openclaw_gateway -- http --> apps
+    openclaw_gateway -- http --> speech
+    openclaw_gateway -- http --> home_assistant
+    openclaw_gateway -- http --> redactor
+    openclaw_gateway -- http --> llama_cpp
+    openclaw_gateway -- https --> third_party_apis
+    redactor -- https --> model_provider
+
+    home_assistant -- wyoming --> speech
+    home_assistant -- ws --> matter_server
+    home_assistant -- http --> music_assistant
+    music_assistant -- tcp --> snapserver
+    snapserver -- tcp --> snapclient
 ```
 > router: ASUS BT8 or GL iNet Flint 3 <br>
 > ai_server: a DGX Spark, ASUS Ascent GX10 or Dell Pro Max with GB10 <br>
@@ -168,27 +153,30 @@ snapserver -d- snapclient: tcp
 
 ## OpenClaw 🦞
 
-```plantuml
-rectangle openclaw #line.dashed {
-    rectangle assistant
-    rectangle mind
-    rectangle body
-    rectangle finance
-    rectangle engineer
-    rectangle frontdesk
-}
-person llama_cpp
-rectangle redactor
-person model_provider
+```mermaid
+flowchart TD
+    model_provider
+    redactor
+    llama_cpp
 
-assistant -l- llama_cpp: http
-assistant -u- redactor
-redactor -u- model_provider: https
-assistant -d- mind
-assistant -d- body
-assistant -d- finance
-assistant -d- engineer
-frontdesk -u- assistant: call report
+    subgraph openclaw
+        frontdesk
+        assistant
+        mind
+        body
+        finance
+        engineer
+    end
+
+    frontdesk -- call report --> assistant
+    assistant -- http --> llama_cpp
+    assistant --> redactor
+    redactor -- https --> model_provider
+
+    assistant --> mind
+    assistant --> body
+    assistant --> finance
+    assistant --> engineer
 ```
 
 > tools: exec, browser, ha, nodes, amazon-cli, new ones are MCP servers, so another agent can use them <br>
@@ -199,29 +187,30 @@ frontdesk -u- assistant: call report
 
 ### Onboarding: order 🧭
 
-```plantuml
-actor user
-participant website
-participant us
-participant namecheap
-participant devices
+```mermaid
+sequenceDiagram
+    actor user
+    participant website
+    participant us
+    participant namecheap
+    participant devices
 
-user -> website: search for a name
-website -> namecheap: api: available? price?
-namecheap --> website: yes, $__
-user -> website: pick hardware + that name, internet provider + plan, pay once
-website -> user: your login: joe (from the first name; permanent, but the name people see can change anytime)
-website -> us: new order
-us -> namecheap: api: make their account (their real details)
-us -> namecheap: api: buy the name
-us -> namecheap: browser agent: DDNS on, read the password
-us -> devices: script: flash and pair them (the name, DDNS password, one-time enrol token)
-opt watch
-    us -> devices: manual: finish the watch's setup with external google services
-    us -> devices: script: install the OTIUM watch app, pair the watch with their phone
-end
-us -> user: manual: ship
-namecheap -> user: api: reset link, set your password, accept the terms
+    user ->> website: search for a name
+    website ->> namecheap: api: available? price?
+    namecheap -->> website: yes, $__
+    user ->> website: pick hardware + that name, internet provider + plan, pay once
+    website ->> user: your login: joe (from the first name, permanent, but the name people see can change anytime)
+    website ->> us: new order
+    us ->> namecheap: api: make their account (their real details)
+    us ->> namecheap: api: buy the name
+    us ->> namecheap: browser agent: DDNS on, read the password
+    us ->> devices: script: flash and pair them (the name, DDNS password, one-time enrol token)
+    opt watch
+        us ->> devices: manual: finish the watch's setup with external google services
+        us ->> devices: script: install the OTIUM watch app, pair the watch with their phone
+    end
+    us ->> user: manual: ship
+    namecheap ->> user: api: reset link, set your password, accept the terms
 ```
 
 > devices: router, home server, phone, AI server (optional), watch (optional) <br>
@@ -230,46 +219,47 @@ namecheap -> user: api: reset link, set your password, accept the terms
 
 ### Onboarding: plug in 🔌
 
-```plantuml
-actor user
-participant router
-participant namecheap
-participant home_server
-participant lets_encrypt
-participant ai_server
-participant phone
+```mermaid
+sequenceDiagram
+    actor user
+    participant router
+    participant namecheap
+    participant home_server
+    participant lets_encrypt
+    participant ai_server
+    participant phone
 
-== router ==
-user -> router: plug in
-router -> router: forward 80/443 to the home server
-alt CGNAT
-    home_server -> home_server: a public IPv4 from the provider, else a WireGuard relay that ends here
-end
+    Note over user,phone: router
+    user ->> router: plug in
+    router ->> router: forward 80/443 to the home server
+    alt CGNAT
+        home_server ->> home_server: a public IPv4 from the provider, else a WireGuard relay that ends here
+    end
 
-== home server ==
-user -> home_server: plug in
-home_server -> home_server: NixOS boots; each service makes its own secrets
-home_server -> router: this home's Wi-Fi and settings
-home_server -> namecheap: here is my address (DDNS)
-home_server -> lets_encrypt: a certificate per <service>.<domain>
-home_server -> home_server: make the owner's account in every service
-opt AI server
-    user -> ai_server: plug in
-    home_server -> ai_server: route local models to it
-end
+    Note over user,phone: home server
+    user ->> home_server: plug in
+    home_server ->> home_server: NixOS boots, each service makes its own secrets
+    home_server ->> router: this home's Wi-Fi and settings
+    home_server ->> namecheap: here is my address (DDNS)
+    home_server ->> lets_encrypt: a certificate per SERVICE.DOMAIN
+    home_server ->> home_server: make the owner's account in every service
+    opt AI server
+        user ->> ai_server: plug in
+        home_server ->> ai_server: route local models to it
+    end
 
-== phone, last ==
-user -> phone: power on: language, Wi-Fi, PIN, fingerprint
-phone -> home_server: enrol (one-time token)
-home_server --> phone: every app's sign-in, gateway pairing
-phone -> user: a progress screen covers the rest
-loop each app
-    phone -> phone: setup installs it and signs it in, under the cover
-end
-phone -> phone: Mercury becomes the default assistant
-phone -> phone: root for the phone's node and the owner
-phone -> home_server: the node joins the gateway; ntfy push on
-home_server -> user: Mercury says hello in Element
+    Note over user,phone: phone, last
+    user ->> phone: power on: language, Wi-Fi, PIN, fingerprint
+    phone ->> home_server: enrol (one-time token)
+    home_server -->> phone: every app's sign-in, gateway pairing
+    phone ->> user: a progress screen covers the rest
+    loop each app
+        phone ->> phone: setup installs it and signs it in, under the cover
+    end
+    phone ->> phone: Mercury becomes the default assistant
+    phone ->> phone: root for the phone's node and the owner
+    phone ->> home_server: the node joins the gateway, ntfy push on
+    home_server ->> user: Mercury says hello in Element
 ```
 
 > the user only waits: certificates and app installs take a few minutes <br>
@@ -278,22 +268,23 @@ home_server -> user: Mercury says hello in Element
 
 ### Talking to Mercury 💬
 
-```plantuml
-actor user
-participant mercury_app
-participant synapse
-participant agent
-participant element
+```mermaid
+sequenceDiagram
+    actor user
+    participant mercury_app
+    participant synapse
+    participant agent
+    participant element
 
-user -> mercury_app: hold power or swipe from a corner, then ask
-mercury_app -> synapse: a message in the owner's chat with Mercury
-synapse -> agent: new message
-agent -> synapse: the answer, whenever it's ready
-alt app still open
-    synapse -> mercury_app: the answer
-else closed, locked or offline
-    synapse -> element: a normal notification
-end
+    user ->> mercury_app: hold power or swipe from a corner, then ask
+    mercury_app ->> synapse: a message in the owner's chat with Mercury
+    synapse ->> agent: new message
+    agent ->> synapse: the answer, whenever it's ready
+    alt app still open
+        synapse ->> mercury_app: the answer
+    else closed, locked or offline
+        synapse ->> element: a normal notification
+    end
 ```
 
 > one chat, two ways in: long tasks go on when the app is closed <br>
@@ -301,58 +292,60 @@ end
 
 ### Onboarding: interviews, then the daily loop 🎙️
 
-```plantuml
-actor user
-participant assistant
-participant mind
-participant body
-database your_data
+```mermaid
+sequenceDiagram
+    actor user
+    participant assistant
+    participant mind
+    participant body
+    participant your_data
 
-== assistant: the first minutes, "later" or "skip" is always fine ==
-assistant -> user: your home is ready. Is Joe what I should call you?
-user --> assistant: a name; every app shows it, the login stays
-assistant -> user: what do you keep putting off?
-assistant -> user: what does a good evening or weekend look like?
-assistant -> user: one follow-up question
-assistant -> your_data: save each answer
-assistant -> user: two or three small things I could do now
-user --> assistant: picks one
-assistant -> user: done
+    Note over user,your_data: assistant: the first minutes, "later" or "skip" is always fine
+    assistant ->> user: your home is ready. Is Joe what I should call you?
+    user -->> assistant: a name, every app shows it, the login stays
+    assistant ->> user: what do you keep putting off?
+    assistant ->> user: what does a good evening or weekend look like?
+    assistant ->> user: one follow-up question
+    assistant ->> your_data: save each answer
+    assistant ->> user: two or three small things I could do now
+    user -->> assistant: picks one
+    assistant ->> user: done
 
-== day 2 and 3, "later" is always fine ==
-assistant -> user: where should backups go?
-assistant -> user: want me to screen all likely spam/scam calls?
+    Note over user,your_data: day 2 and 3, "later" is always fine
+    assistant ->> user: where should backups go?
+    assistant ->> user: want me to screen all likely spam/scam calls?
 
-== the first time a task needs a paid service (Twilio, Pangram, ...) ==
-assistant -> user: what it's for, what it costs, what the sign-up asks for
-assistant -> user: open the sign-up in the home's browser; take over for the password and the card
-user -> your_data: type the key into the home, never into the chat
+    Note over user,your_data: the first time a task needs a paid service (Twilio, Pangram, ...)
+    assistant ->> user: what it's for, what it costs, what the sign-up asks for
+    assistant ->> user: open the sign-up in the home's browser, take over for the password and the card
+    user ->> your_data: type the key into the home, never into the chat
 
-== the first time a topic needs a specialist, who goes on in a chat of their own ==
-== mind ==
-mind -> assistant: read the basics
-mind -> user: your framework/beliefs
-user --> mind: answers
-mind -> your_data: save prompt + memory
+    Note over user,your_data: the first time a topic needs a specialist, who goes on in a chat of their own
 
-== body ==
-body -> assistant: read the basics
-body -> user: values and goals 
-user --> body: answers
-body -> your_data: save prompt + memory
+    Note over user,your_data: mind
+    mind ->> assistant: read the basics
+    mind ->> user: your framework/beliefs
+    user -->> mind: answers
+    mind ->> your_data: save prompt + memory
 
-== every day after: something needs doing ==
-assistant -> your_data: read goals, prompt, memory
-alt obvious course
-    assistant -> your_data: do it, log it
-    assistant -> user: briefing: what I handled
-else not obvious
-    assistant -> user: here is the choice, my take
-    user -> assistant: questions, thoughts
-    assistant -> user: options, trade-offs
-    user -> assistant: decision
-    assistant -> your_data: do it, log it, note why you chose
-end
+    Note over user,your_data: body
+    body ->> assistant: read the basics
+    body ->> user: values and goals
+    user -->> body: answers
+    body ->> your_data: save prompt + memory
+
+    Note over user,your_data: every day after: something needs doing
+    assistant ->> your_data: read goals, prompt, memory
+    alt obvious course
+        assistant ->> your_data: do it, log it
+        assistant ->> user: briefing: what I handled
+    else not obvious
+        assistant ->> user: here is the choice, my take
+        user ->> assistant: questions, thoughts
+        assistant ->> user: options, trade-offs
+        user ->> assistant: decision
+        assistant ->> your_data: do it, log it, note why you chose
+    end
 ```
 
 > Use SOUL.md and USER.md openclaw conventions<br>
@@ -361,24 +354,26 @@ end
 
 ### Moving in 📦
 
-```plantuml
-actor user
-participant mercury
-participant old_accounts
-participant old_phone
-participant home_server
-participant phone
+```mermaid
+sequenceDiagram
+    actor user
+    participant mercury
+    participant old_accounts
+    participant old_phone
+    participant home_server
+    participant phone
 
-user -> old_accounts: while waiting for the box: ask Google or Apple for an export
-== after the first chat, "later" is always fine ==
-mercury -> user: shall I bring your things over?
-user -> phone: the old mail account, in the mail app
-user -> home_server: the export
-home_server -> home_server: contacts and calendar into radicale
-home_server -> home_server: photos into immich, in the background
-user -> old_phone: export texts and calls (SMS Import/Export)
-old_phone -> phone: the file; import it
-mercury -> user: briefing: what's here, what's still coming
+    user ->> old_accounts: while waiting for the box: ask Google or Apple for an export
+
+    Note over user,phone: after the first chat, "later" is always fine
+    mercury ->> user: shall I bring your things over?
+    user ->> phone: the old mail account, in the mail app
+    user ->> home_server: the export
+    home_server ->> home_server: contacts and calendar into radicale
+    home_server ->> home_server: photos into immich, in the background
+    user ->> old_phone: export texts and calls (SMS Import/Export)
+    old_phone ->> phone: the file, import it
+    mercury ->> user: briefing: what's here, what's still coming
 ```
 
 > copy, never move: the old accounts and the old phone stay as they are until the user says otherwise <br>
@@ -389,26 +384,27 @@ mercury -> user: briefing: what's here, what's still coming
 
 ### Updates 🔄
 
-```plantuml
-participant gitlab
-participant platform
-participant home_server
-participant router
-participant phone
-participant "f-droid.org" as f_droid_org
+```mermaid
+sequenceDiagram
+    participant gitlab
+    participant platform
+    participant home_server
+    participant router
+    participant phone
+    participant f_droid_org as f-droid.org
 
-gitlab -> platform: release: signed home cloud image, \nrouter images, phone OTA, APKs
-platform -> platform: stage it: our own home, then 1% → 10% → 50% → 100% of homes
-home_server -> platform: a newer home cloud release for me?
-home_server -> home_server: 3 to 5 am: copy the databases,\nreboot into it, check every service; \non failure go back, data included
-home_server -> router: flash its new OpenWrt image, \nif the release changed it
-home_server -> platform: result (version, pass or which service failed; anonymous)
-phone -> platform: a newer OTA for me?
-phone -> phone: install to the other slot, reboot (reverts if it won't boot)
-phone -> platform: result (version, pass or fail)
-phone -> platform: F-Droid: newer versions of our apps, installed silently
-phone -> f_droid_org: F-Droid: newer versions of the others, installed silently
-platform -> platform: a failed result halts the stage
+    gitlab ->> platform: release: signed home cloud image,<br>router images, phone OTA, APKs
+    platform ->> platform: stage it: our own home, then 1% → 10% → 50% → 100% of homes
+    home_server ->> platform: a newer home cloud release for me?
+    home_server ->> home_server: 3 to 5 am: copy the databases,<br>reboot into it, check every service,<br>on failure go back, data included
+    home_server ->> router: flash its new OpenWrt image,<br>if the release changed it
+    home_server ->> platform: result (version, pass or which service failed, anonymous)
+    phone ->> platform: a newer OTA for me?
+    phone ->> phone: install to the other slot, reboot (reverts if it won't boot)
+    phone ->> platform: result (version, pass or fail)
+    phone ->> platform: F-Droid: newer versions of our apps, installed silently
+    phone ->> f_droid_org: F-Droid: newer versions of the others, installed silently
+    platform ->> platform: a failed result halts the stage
 ```
 
 > platform: ota.otium.run and fdroid.otium.run <br>
@@ -417,38 +413,40 @@ platform -> platform: a failed result halts the stage
 
 ### Backup 🛟
 
-```plantuml
-actor owner
-participant mercury
-participant vulcan
-participant home_server
-participant destination
-participant new_server
+```mermaid
+sequenceDiagram
+    actor owner
+    participant mercury
+    participant vulcan
+    participant home_server
+    participant destination
+    participant new_server
 
-mercury -> owner: shall I set up your backup? about $7 per TB a month, by itself; \nor a USB drive you keep elsewhere
-owner -> mercury: yes
-mercury -> vulcan: hand off: the backup and recovery plan
-vulcan -> destination: opens the sign-up in the home's browser
-owner -> destination: takes over for the password and the card
-vulcan -> home_server: the storage key, or the drive that's plugged in
-home_server -> destination: first backup, read a file back
-home_server -> owner: chat: backups go here now; again if that ever changes
-home_server -> owner: recovery sheet: the phone keeps it; save a second copy \nin a password manager or with someone you trust
-loop every hour
-    home_server -> destination: restic: what changed, while every app runs
-end
-opt a drive kept elsewhere
-    mercury -> owner: every month: time to fetch the drive
-    owner -> home_server: plug it in; the backup starts by itself
-    home_server -> owner: chat: done, you can take it away
-end
-opt backups stop
-    home_server -> owner: one message: since when, and why
-end
-== the server is gone ==
-owner -> new_server: plug it in, scan the recovery sheet
-new_server -> destination: fetch the newest backup
-new_server -> new_server: put the home's values and data back, \nstart every app
+    mercury ->> owner: shall I set up your backup? about $7 per TB a month, by itself,<br>or a USB drive you keep elsewhere
+    owner ->> mercury: yes
+    mercury ->> vulcan: hand off: the backup and recovery plan
+    vulcan ->> destination: opens the sign-up in the home's browser
+    owner ->> destination: takes over for the password and the card
+    vulcan ->> home_server: the storage key, or the drive that's plugged in
+    home_server ->> destination: first backup, read a file back
+    home_server ->> owner: chat: backups go here now, again if that ever changes
+    home_server ->> owner: recovery sheet: the phone keeps it, save a second copy<br>in a password manager or with someone you trust
+    loop every hour
+        home_server ->> destination: restic: what changed, while every app runs
+    end
+    opt a drive kept elsewhere
+        mercury ->> owner: every month: time to fetch the drive
+        owner ->> home_server: plug it in, the backup starts by itself
+        home_server ->> owner: chat: done, you can take it away
+    end
+    opt backups stop
+        home_server ->> owner: one message: since when, and why
+    end
+
+    Note over owner,new_server: the server is gone
+    owner ->> new_server: plug it in, scan the recovery sheet
+    new_server ->> destination: fetch the newest backup
+    new_server ->> new_server: put the home's values and data back,<br>start every app
 ```
 
 > history: 24 hourly, 30 daily, weekly for a year <br>
@@ -457,126 +455,130 @@ new_server -> new_server: put the home's values and data back, \nstart every app
 
 ### Plugins 🧱
 
-```plantuml
-actor owner
-participant mercury
-participant home_server
-participant plugin_repo
-participant provider
-participant phone
+```mermaid
+sequenceDiagram
+    actor owner
+    participant mercury
+    participant home_server
+    participant plugin_repo
+    participant provider
+    participant phone
 
-owner -> mercury: install <plugin repo>
-mercury -> plugin_repo: read the flake at a pinned commit
-plugin_repo --> mercury: its containers, skills for one agent, phone apps, accounts it needs
-mercury -> owner: what it runs and needs; full trust. \npress the power button if you want it
-mercury -> home_server: propose the repo at that commit
-owner -> home_server: press the power button
-home_server -> owner: its page: the repo, the commit, what it will run
-owner -> home_server: tap Install
-home_server -> home_server: add the flake input, switch
-home_server -> home_server: pull its pinned images; \neach container makes its own secrets; \na cert per <service>.<domain>
-home_server -> home_server: check every service, old and new
-alt a check fails
-    home_server -> home_server: roll back to the last generation
-    mercury -> owner: didn't work, rolled back, nothing changed
-end
-home_server -> home_server: its skills into that one agent's workspace
-alt the owner has the account
-    owner -> mercury: paste the login
-else
-    mercury -> provider: sign up in the owner's name, with their OK
-    provider --> mercury: login
-end
-mercury -> home_server: write the login, turn that service on
-opt it has phone apps
-    home_server -> phone: ntfy: add its F-Droid repo
-    phone -> phone: setup installs \nthe apps \nand signs in
-end
-mercury -> owner: ready
-== later ==
-home_server -> plugin_repo: newer commit? (nightly)
-mercury -> owner: an update. install? (same switch, check, roll back)
-owner -> mercury: remove it
-mercury -> home_server: drop the input, switch; its data stays until the owner deletes it
+    owner ->> mercury: install plugin repo
+    mercury ->> plugin_repo: read the flake at a pinned commit
+    plugin_repo -->> mercury: its containers, skills for one agent, phone apps, accounts it needs
+    mercury ->> owner: what it runs and needs, full trust.<br>press the power button if you want it
+    mercury ->> home_server: propose the repo at that commit
+    owner ->> home_server: press the power button
+    home_server ->> owner: its page: the repo, the commit, what it will run
+    owner ->> home_server: tap Install
+    home_server ->> home_server: add the flake input, switch
+    home_server ->> home_server: pull its pinned images,<br>each container makes its own secrets,<br>a cert per SERVICE.DOMAIN
+    home_server ->> home_server: check every service, old and new
+    alt a check fails
+        home_server ->> home_server: roll back to the last generation
+        mercury ->> owner: didn't work, rolled back, nothing changed
+    end
+    home_server ->> home_server: its skills into that one agent's workspace
+    alt the owner has the account
+        owner ->> mercury: paste the login
+    else
+        mercury ->> provider: sign up in the owner's name, with their OK
+        provider -->> mercury: login
+    end
+    mercury ->> home_server: write the login, turn that service on
+    opt it has phone apps
+        home_server ->> phone: ntfy: add its F-Droid repo
+        phone ->> phone: setup installs<br>the apps<br>and signs in
+    end
+    mercury ->> owner: ready
+
+    Note over owner,phone: later
+    home_server ->> plugin_repo: newer commit? (nightly)
+    mercury ->> owner: an update. install? (same switch, check, roll back)
+    owner ->> mercury: remove it
+    mercury ->> home_server: drop the input, switch, its data stays until the owner deletes it
 ```
 
 ### Movie Night 🍿
 
-```plantuml
-actor user
-participant voice_pe
-participant home_assistant
-participant speech
-participant openclaw
-participant llama_cpp
-participant doordash
-participant "jellyfin (plugin)" as jellyfin
-participant music_assistant
+```mermaid
+sequenceDiagram
+    actor user
+    participant voice_pe
+    participant home_assistant
+    participant speech
+    participant openclaw
+    participant llama_cpp
+    participant doordash
+    participant jellyfin as jellyfin (plugin)
+    participant music_assistant
 
-== simple command ==
-user -> voice_pe: "living room lights off"
-voice_pe -> home_assistant: audio
-home_assistant -> speech: whisper
-home_assistant -> home_assistant: intent match, lights off
-home_assistant -> speech: tts "done"
-speech -> voice_pe: audio
+    Note over user,music_assistant: simple command
+    user ->> voice_pe: "living room lights off"
+    voice_pe ->> home_assistant: audio
+    home_assistant ->> speech: whisper
+    home_assistant ->> home_assistant: intent match, lights off
+    home_assistant ->> speech: tts "done"
+    speech ->> voice_pe: audio
 
-== complex command ==
-user -> voice_pe: "thai themed movie night"
-voice_pe -> home_assistant: audio
-home_assistant -> speech: whisper
-home_assistant -> openclaw: no intent match
-openclaw -> llama_cpp: plan from memory (tastes)
-openclaw -> doordash: browser: order favorite thai dish
-openclaw -> jellyfin: queue ong bak
-openclaw -> home_assistant: lights warm + dim
-openclaw -> music_assistant: play thai spa
-openclaw -> home_assistant: reply "movie night is set"
-home_assistant -> speech: tts
-speech -> voice_pe: audio
+    Note over user,music_assistant: complex command
+    user ->> voice_pe: "thai themed movie night"
+    voice_pe ->> home_assistant: audio
+    home_assistant ->> speech: whisper
+    home_assistant ->> openclaw: no intent match
+    openclaw ->> llama_cpp: plan from memory (tastes)
+    openclaw ->> doordash: browser: order favorite thai dish
+    openclaw ->> jellyfin: queue ong bak
+    openclaw ->> home_assistant: lights warm + dim
+    openclaw ->> music_assistant: play thai spa
+    openclaw ->> home_assistant: reply "movie night is set"
+    home_assistant ->> speech: tts
+    speech ->> voice_pe: audio
 ```
 
 ### Insurance Appeal 📄
 
-```plantuml
-actor user
-participant openclaw
-participant paperless
-participant insurer_portal
-participant phone_node
-participant twilio
-participant insurer
-participant pangram
-participant private_email
-participant radicale
-participant synapse
+```mermaid
+sequenceDiagram
+    actor user
+    participant openclaw
+    participant paperless
+    participant insurer_portal
+    participant phone_node
+    participant twilio
+    participant insurer
+    participant pangram
+    participant private_email
+    participant radicale
+    participant synapse
 
-user -> openclaw: "fix my denied MRI claim"
-openclaw -> paperless: EOB + bill pdfs
-paperless --> openclaw: denial code
+    user ->> openclaw: "fix my denied MRI claim"
+    openclaw ->> paperless: EOB + bill pdfs
+    paperless -->> openclaw: denial code
 
-== portal ==
-openclaw -> insurer_portal: browser: log in
-insurer_portal -> phone_node: sms code
-openclaw -> phone_node: sms.search
-phone_node --> openclaw: code
-openclaw -> insurer_portal: claim status
+    Note over user,synapse: portal
+    openclaw ->> insurer_portal: browser: log in
+    insurer_portal ->> phone_node: sms code
+    openclaw ->> phone_node: sms.search
+    phone_node -->> openclaw: code
+    openclaw ->> insurer_portal: claim status
 
-== call ==
-openclaw -> twilio: voice-call
-twilio -> insurer: dial, menus, hold
-insurer --> openclaw: reason + ref #
-alt human needs you
-    openclaw -> twilio: bridge call to user
-end
+    Note over user,synapse: call
+    openclaw ->> twilio: voice-call
+    twilio ->> insurer: dial, menus, hold
+    insurer -->> openclaw: reason + ref number
+    alt human needs you
+        openclaw ->> twilio: bridge call to user
+    end
 
-== appeal ==
-openclaw -> paperless: appeal letter pdf
-openclaw -> pangram: ai check
-openclaw -> private_email: send appeal + pdf
-openclaw -> radicale: deadline, follow-up +14d
-openclaw -> synapse: summary, ref #, next steps
-synapse -> user: notify
+    Note over user,synapse: appeal
+    openclaw ->> paperless: appeal letter pdf
+    openclaw ->> pangram: ai check
+    openclaw ->> private_email: send appeal + pdf
+    openclaw ->> radicale: deadline, follow-up +14d
+    openclaw ->> synapse: summary, ref number, next steps
+    synapse ->> user: notify
 ```
 
 # Project Structure
