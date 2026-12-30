@@ -179,8 +179,8 @@ flowchart TD
     assistant --> engineer
 ```
 
-> tools: exec, browser, ha, nodes, amazon-cli, new ones are MCP servers, so another agent can use them <br>
-> skills: calendar, phone, concerts, email, plaid, privacy, pangram, audiobook, wger <br>
+> tools: exec, browser, ha, nodes, amazon-cli, wger, new ones are MCP servers, so another agent can use them <br>
+> skills: calendar, phone, concerts, email, plaid, privacy, pangram, audiobook <br>
 > plugin: voice-call (inbound calls → frontdesk, no tools)
 
 ## Sequence
@@ -214,7 +214,7 @@ sequenceDiagram
 ```
 
 > devices: router, home server, phone, AI server (optional), watch (optional) <br>
-> the order form asks for no password: the owner chooses one on the phone, for every app in the home, and the phone signs itself in <br>
+> the order form asks for no password: the home makes one for every app in it, and the phone signs itself in <br>
 > a new Samsung watch stays locked until a phone with Google services sets it up, and ours has microG; a factory reset locks it again
 
 ### Onboarding: plug in 🔌
@@ -249,22 +249,24 @@ sequenceDiagram
 
     Note over user,phone: phone, last
     user ->> phone: power on: language, Wi-Fi
-    user ->> phone: choose one password for the whole home
-    phone ->> home_server: enrol (one-time token, the password)
-    home_server ->> home_server: make the owner's account in every service, with that password
+    phone ->> home_server: enrol (one-time token)
+    home_server ->> home_server: make one password, and the owner's account in every service with it
     user ->> phone: meanwhile: PIN, fingerprint
     home_server -->> phone: every app's sign-in, gateway pairing
-    phone ->> user: a progress screen covers the rest
+    phone ->> user: one list of every app: waiting, in progress, done
     loop each app
         phone ->> phone: setup installs it and signs it in, under the cover
     end
     phone ->> phone: Mercury becomes the default assistant
     phone ->> phone: root for the phone's node and the owner
+    home_server -->> phone: the same OpenClaw version it runs, signed
     phone ->> home_server: the node joins the gateway, ntfy push on
     home_server ->> user: Mercury says hello in Element
 ```
 
 > the user only waits: certificates and app installs take a few minutes <br>
+> nobody has to know the password: the phone shows it behind the fingerprint, for signing in on a laptop <br>
+> a PIN is required, because the fingerprint needs one <br>
 > the cover shows no secrets, lifts for calls and emergencies, and has its own Stop button; it says "Your password stays in your home. We never see it." <br>
 > the home keeps the password for apps that join later, readable by root only; changing it changes it everywhere and signs out every device <br>
 > each service still makes its own keys for talking to the others: nobody types or sees those <br>
@@ -293,6 +295,18 @@ sequenceDiagram
 
 > one chat, two ways in: long tasks go on when the app is closed <br>
 > English and Spanish, typed or spoken; a spoken question gets a spoken answer
+
+### Browsing 🌐
+
+| | who browses | where | browser |
+|---|---|---|---|
+| Errand | Mercury, out of sight | the home server | OpenClaw's own |
+| Pocket | you | your phone | Fennec now, Cromite once it keeps up with Chromium |
+| Desk | you | your laptop | Chromium now, Cromite then |
+| Side by side | Mercury, while you watch | your laptop | yours, through OpenClaw's extension |
+
+> your passwords stay in the phone's and the laptop's own password managers <br>
+> Mercury's browser knows only the sites you signed it in to, never your bank
 
 ### Onboarding: interviews, then the daily loop 🎙️
 

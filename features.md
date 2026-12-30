@@ -7,7 +7,7 @@ What OTIUM matches or beats in the Apple and Google ecosystems. Parity is the fl
 | 1 | Messages, calls, every messenger in one inbox | Messages, FaceTime | Messages, Meet | Element + Matrix bridges (WhatsApp and Telegram first) | ✓ |
 | 2 | Call screening | Live Voicemail | Call Screen | OTIUM Janus | ✓ |
 | 3 | Camera, photos | Photos, iCloud | Photos | Immich | |
-| 4 | Browser, passwords, passkeys | Safari, Passwords | Chrome, Password Manager | Mercury manages OTIUM apps only | |
+| 4 | Browser, passwords, passkeys | Safari, Passwords | Chrome, Password Manager | Fennec, then Cromite; the device's own password manager; one home password nobody has to know | |
 | 5 | Notifications (high signal, follows you) | Focus | — | OTIUM ntfy + decision model + presence routing | ✓ |
 | 6 | Maps, navigation, car, crowd traps | Maps, CarPlay | Maps, Waze, Android Auto | CoMaps fork + Nostr reports | |
 | 7 | Music, podcasts, audiobooks | Music, Podcasts, Books | YouTube Music, Play Books | Music Assistant; Navidrome and Audiobookshelf as plugins | |
@@ -20,7 +20,7 @@ What OTIUM matches or beats in the Apple and Google ecosystems. Parity is the fl
 | 14 | Files | Files, iCloud Drive | Files, Drive | Fossify File Manager | |
 | 15 | AirDrop, universal clipboard | AirDrop, Handoff | Quick Share | KDE Connect | |
 | 16 | Keyboard, dictation | Keyboard | Gboard | HeliBoard + Voxscribe | |
-| 17 | Health, fitness | Health, Watch | Fit, Fitbit | OTIUM watch + wger + openScale | |
+| 17 | Health, fitness | Health, Watch | Fit, Fitbit | OTIUM watch (our own face, wger, Tempus, CoMaps) + wger + openScale | |
 | 18 | Video, TV | TV, AirPlay | YouTube, Chromecast | OTIUM tv-launcher | |
 | 19 | Smart home | Home | Home | Home Assistant | |
 | 20 | Find my | Find My | Find Hub | FMD fork + GoogleFindMyTools | |
@@ -31,3 +31,4 @@ What OTIUM matches or beats in the Apple and Google ecosystems. Parity is the fl
 | 25 | Fake data when an app insists | — | — | OTIUM ROM | ✓ |
 | 26 | Off-grid messaging | Satellite SOS | Satellite SOS | Meshtastic | |
 | 27 | Reps and sets, counted by the watch | — | — | OTIUM watch + wger | ✓ |
+| 28 | Say it once: change a phone setting, make a widget, update the home | Shortcuts | Gemini | Mercury, with Vulcan behind the scenes | ✓ |
