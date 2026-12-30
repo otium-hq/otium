@@ -516,25 +516,27 @@ sequenceDiagram
 sequenceDiagram
     actor owner
     participant mercury
+    participant vulcan
     participant home_server
     participant plugin_repo
     participant provider
     participant phone
 
-    owner ->> mercury: install plugin repo
-    mercury ->> plugin_repo: read the flake at a pinned commit
-    plugin_repo -->> mercury: its containers, skills for one agent, phone apps, accounts it needs
-    mercury ->> owner: what it runs and needs, full trust.<br>press the power button if you want it
-    mercury ->> home_server: propose the repo at that commit
-    owner ->> home_server: press the power button
-    home_server ->> owner: its page: the repo, the commit, what it will run
-    owner ->> home_server: tap Install
-    home_server ->> home_server: add the flake input, switch
+    owner ->> mercury: add Jellyfin to my home
+    mercury ->> vulcan: hand off
+    alt somebody made a plugin for it
+        vulcan ->> plugin_repo: read the flake at a pinned commit
+        plugin_repo -->> vulcan: its containers, skills for one agent, phone apps, accounts it needs
+        vulcan ->> home_server: add it to the home's own part
+    else nobody did
+        vulcan ->> home_server: write one into the home's own part
+    end
+    home_server ->> home_server: build our release + its own part, switch
     home_server ->> home_server: pull its pinned images,<br>each container makes its own secrets,<br>a cert per SERVICE.DOMAIN
     home_server ->> home_server: check every service, old and new
     alt a check fails
         home_server ->> home_server: roll back to the last generation
-        mercury ->> owner: didn't work, rolled back, nothing changed
+        mercury ->> owner: didn't work, nothing changed, and why
     end
     home_server ->> home_server: its skills into that one agent's workspace
     alt the owner has the account
@@ -550,12 +552,24 @@ sequenceDiagram
     end
     mercury ->> owner: ready
 
-    Note over owner,phone: later
+    Note over owner,phone: later, our next release
+    home_server ->> home_server: build it + the home's own part
+    alt that fails
+        home_server ->> home_server: our release alone, the apps' data stays
+        mercury ->> owner: what's missing for now, and why
+        vulcan ->> home_server: repair the home's own part, switch
+    end
+
+    Note over owner,phone: later, a plugin's own update
     home_server ->> plugin_repo: newer commit? (nightly)
     mercury ->> owner: an update. install? (same switch, check, roll back)
     owner ->> mercury: remove it
-    mercury ->> home_server: drop the input, switch, its data stays until the owner deletes it
+    mercury ->> vulcan: hand off
+    vulcan ->> home_server: drop it from the home's own part, switch,<br>its data stays until the owner deletes it
 ```
+
+> the home's own part: plugins, and everything else Vulcan changes in the system for good; it's in the backup <br>
+> settings that belong to an app or to the home's values (name, time zone) don't need it
 
 ### Movie Night 🍿
 

@@ -159,11 +159,11 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* Fairphone only (too few owners). Every device, rooted or not (no product without root). Older Lineage branches (a product layer to keep up per branch).
 *Reopen if.* One pass over every device takes longer than two months on our build host.
 
-### §24. Plugins are Nix flakes: their containers, one agent's skills, and optional phone apps
+### §24. A home builds its own system: our release plus its own part, where plugins (Nix flakes) and Vulcan's changes live
 
-*Why.* One config system (§13): Nix declares a plugin's containers the same way it declares homecloud's own, so a plugin switches and rolls back like everything else on the home server. OTIUM lists no plugins, so the owner alone decides what runs, with full trust. An agent can only propose a plugin: the yes is a press of the server's power button and a tap on its page, because an agent can be tricked into saying yes. Plugin updates wait for the owner's OK, because no staged rollout tests a third-party repo.
-*Rejected.* Umbrel-style compose stores (docker-compose next to Nix: a second config system). Agent skills only (the owner would run the services by hand).
-*Reopen if.* Plugin authors won't write the few lines of Nix that declare their containers.
+*Why.* "Add Jellyfin to my home" has to last through every update, for any app, without us. One config system (§13): Nix declares a plugin's containers, its skills for one agent and its phone apps the same way it declares homecloud's own, so all of it switches and rolls back together. If the home's own part breaks a release, the home runs our release alone and tells the owner. Asking in the chat is the yes, because the agents have full access anyway (§8). OTIUM lists no plugins: the owner decides what runs. Plugin updates wait for the owner's OK, because no staged rollout tests a third-party repo.
+*Rejected.* Finished systems only (a home gets no app we didn't add for everyone). Umbrel-style compose stores (docker-compose next to Nix: a second config system). Agent skills only (the owner would run the services by hand). A press of the server's power button as the yes (Vulcan has root, so it only annoys).
+*Reopen if.* Building at home takes too long on the smallest server we sell, or plugin authors won't write the few lines of Nix.
 
 ### §25. Apps run as containers; Caddy and the databases run as systemd services; Nix declares both
 
