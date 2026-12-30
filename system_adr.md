@@ -65,7 +65,7 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §8. The agents get full access; what they can break, we can bring back
 
-*Why.* An assistant that asks before every command is one nobody uses. Vulcan has root on the home server and Mercury on the phone, without a reviewer. A poisoned email or page could misuse that, and the owner accepts it. What limits the damage sits outside the agents: NixOS rolls back, deleted backups stay for 30 days, spending needs the owner's yes (§1.5), and bank passwords are never in the home.
+*Why.* An assistant that asks before every command is one nobody uses. Vulcan has root on the home server and Mercury on the phone, without a reviewer. A poisoned email or page could misuse that, and the owner accepts it. What limits the damage sits outside the agents: NixOS rolls back, deleted backups stay for 30 days, and spending needs the owner's yes (§1.5).
 *Rejected.* A second model that reviews each command (refuses pipes and scripts, stops at every sudo). A list of allowed commands or settings (every new wish waits for us). A separate box for Mercury's shell (he can ask Vulcan, who has root).
 *Reopen if.* An injection does real harm, or before we sell to the first stranger.
 
@@ -189,11 +189,11 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* Counting packages (one closed firmware package counts the same as a whole library). Counting lines of source (closed parts have none, so the share comes out inflated).
 *Reopen if.* A build can't attribute its bytes to a license.
 
-### §29. The home makes one password for all its apps; websites stay in the device's own password manager
+### §29. One password for the whole home, and one vault that opens with it
 
-*Why.* People hate passwords. The home makes it, the phone signs itself in and shows it behind the fingerprint, so nobody has to choose or remember it.
-*Rejected.* The owner chooses one (weak or reused, and one more step). Vaultwarden (one more app to learn; phones and browsers already do this). Single sign-on (not every app supports it; later).
-*Reopen if.* Every app in the home supports single sign-on.
+*Why.* People hate passwords. The home makes one for all its apps, the phone signs itself in and shows it behind the fingerprint, so nobody has to choose or remember it. The same password opens the vault (Vaultwarden) with every website's login. The owner, on the phone and the laptop, and Mercury, in the home's browser, sign in with the same saved logins, and nobody has to share or copy one. The home knows the password, so its agents can open the vault too, which fits §8.
+*Rejected.* The browsers' own password stores (Chromium syncs only through a Google account, and the home's browser would need a copy). A KeePass file (needs a file sync, and two edits at once clash). A second account for Mercury with shared logins (every login has to be shared by hand). A master password of its own (one more to remember). Apps' keys for talking to each other in the vault (nothing would start without it). Single sign-on (not every app supports it; later).
+*Reopen if.* Every app in the home supports single sign-on, or sharing a home means sharing logins with only some of its people.
 
 ### §30. We build on projects whose income doesn't depend on the people using them, and help the ones that fall behind
 

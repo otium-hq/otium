@@ -313,16 +313,21 @@ flowchart LR
 
     subgraph home_server
         openclaw_browser["OpenClaw's own browser"]
+        vault["Vaultwarden: every login"]
     end
 
     you -- browse --> phone_browser
     you -- browse --> laptop_browser
     mercury -- "with you, in the tabs you share, through OpenClaw's extension" --> laptop_browser
     mercury -- "errands, out of sight" --> openclaw_browser
+    vault -- "fills in, behind your fingerprint" --> phone_browser
+    vault -- "fills in" --> laptop_browser
+    vault -- "fills in" --> openclaw_browser
 ```
 
-> your passwords stay in the phone's and the laptop's own password managers <br>
-> Mercury's browser knows only the sites you signed it in to, never your bank
+> save a login once, on any of the three, and it fills in on all of them <br>
+> the vault opens with the home's password: setup signs the phone in, the laptop asks once <br>
+> what's in the vault, Mercury can use
 
 ### Who can do what 🔑
 
@@ -485,7 +490,7 @@ sequenceDiagram
     end
     home_server ->> destination: first backup, read a file back
     home_server ->> owner: chat: backups go here now, again if that ever changes
-    home_server ->> owner: recovery sheet: the phone keeps it, save a second copy<br>in a password manager or with someone you trust
+    home_server ->> owner: recovery sheet: the phone keeps it, save a second copy<br>on paper or with someone you trust
     loop every hour
         home_server ->> destination: restic: what changed, while every app runs
     end
