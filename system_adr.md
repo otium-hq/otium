@@ -63,11 +63,11 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* A chat model for everything.
 *Reopen if.* The evals show the decision model can't beat a small chat model.
 
-### §8. Each skill gets only its own secret; the agent runs sandboxed
+### §8. The agents get full access; what they can break, we can bring back
 
-*Why.* The threat is prompt injection: a poisoned email or page asks the agent to read or send its secrets. Its shell and file tools can't open the secrets file. Bank passwords never go in it: you manage those.
-*Rejected.* One secrets file the agent can read. A password vault the agent unlocks (same exposure, more parts).
-*Reopen if.* The injection tests show a leak.
+*Why.* An assistant that asks before every command is one nobody uses. Vulcan has root on the home server and Mercury on the phone, without a reviewer. A poisoned email or page could misuse that, and the owner accepts it. What limits the damage sits outside the agents: NixOS rolls back, deleted backups stay for 30 days, spending needs the owner's yes (§1.5), and bank passwords are never in the home.
+*Rejected.* A second model that reviews each command (refuses pipes and scripts, stops at every sudo). A list of allowed commands or settings (every new wish waits for us). A separate box for Mercury's shell (he can ask Vulcan, who has root).
+*Reopen if.* An injection does real harm, or before we sell to the first stranger.
 
 ### §9. Upstream first; fork only when a change doesn't belong upstream or is refused
 
@@ -188,3 +188,15 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Why.* Bytes are the one measure that also covers closed firmware, which has no source to count. Each device gets its own number from its own build: router, home server, phone and laptop. The Home AI box is reported on its own (CUDA alone is gigabytes). Installed (uncompressed) bytes, because a compressed image can't be split by component. Licenses come from each build's own metadata (NixOS `meta.license`, OpenWrt `PKG_LICENSE`, the ROM's vendor-file list), and one table judges them all: nixpkgs' `lib.licenses`, by SPDX ID, at the revision our build host pins. Deprecated SPDX IDs are first rewritten to the replacements SPDX publishes (`<obsoletedBy>` in one pinned `spdx/license-list-XML` release that every build reads), repeated until none is left; a `WITH` expression is open only if both its license and its exception are free; vague kinds like a bare "BSD" are not guessed. A component is open only if every license it lists is free there. No license, or an ID the table doesn't know, counts as closed. The number is an estimate: we publish it with the work behind it (component list, bytes, license, and how much was unknown). The site shows no number until a build has produced one.
 *Rejected.* Counting packages (one closed firmware package counts the same as a whole library). Counting lines of source (closed parts have none, so the share comes out inflated).
 *Reopen if.* A build can't attribute its bytes to a license.
+
+### §29. The home makes one password for all its apps; websites stay in the device's own password manager
+
+*Why.* People hate passwords. The home makes it, the phone signs itself in and shows it behind the fingerprint, so nobody has to choose or remember it.
+*Rejected.* The owner chooses one (weak or reused, and one more step). Vaultwarden (one more app to learn; phones and browsers already do this). Single sign-on (not every app supports it; later).
+*Reopen if.* Every app in the home supports single sign-on.
+
+### §30. The browser is open source without a business behind it: we help Cromite instead of shipping Brave
+
+*Why.* Brave earns from ads and crypto, and we'd be switching those off in every release. Cromite is Chromium without any of that, but falls behind on updates. That's work we can help with, for everyone who uses it. Until it keeps up: Fennec on the phone, Chromium on the laptop.
+*Rejected.* Brave (above). Our own fork (we'd carry every Chromium update alone). Fennec for good (OpenClaw's extension needs Chromium).
+*Reopen if.* Our trial shows the updates cost too much, or Cromite doesn't want the help.

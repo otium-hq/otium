@@ -298,15 +298,47 @@ sequenceDiagram
 
 ### Browsing 🌐
 
-| | who browses | where | browser |
-|---|---|---|---|
-| Errand | Mercury, out of sight | the home server | OpenClaw's own |
-| Pocket | you | your phone | Fennec now, Cromite once it keeps up with Chromium |
-| Desk | you | your laptop | Chromium now, Cromite then |
-| Side by side | Mercury, while you watch | your laptop | yours, through OpenClaw's extension |
+```mermaid
+flowchart LR
+    you
+    mercury
+
+    subgraph phone
+        phone_browser["Fennec, later Cromite"]
+    end
+
+    subgraph laptop
+        laptop_browser["Chromium, later Cromite"]
+    end
+
+    subgraph home_server
+        openclaw_browser["OpenClaw's own browser"]
+    end
+
+    you -- browse --> phone_browser
+    you -- browse --> laptop_browser
+    mercury -- "with you, through OpenClaw's extension" --> laptop_browser
+    mercury -- "errands, out of sight" --> openclaw_browser
+```
 
 > your passwords stay in the phone's and the laptop's own password managers <br>
 > Mercury's browser knows only the sites you signed it in to, never your bank
+
+### Who can do what 🔑
+
+```mermaid
+flowchart LR
+    you -- ask --> mercury
+    mercury -- "root, no questions" --> phone
+    mercury -- "hand over" --> vulcan
+    vulcan -- "root, no questions" --> home_server
+    mercury -- "spending: only after your yes" --> shops
+    strangers -- call --> janus["janus: no tools"]
+    janus -- report --> mercury
+```
+
+> if a change breaks the home: NixOS goes back to the version before, data comes from the backup <br>
+> why no guards in between: [ADR §8](system_adr.md)
 
 ### Onboarding: interviews, then the daily loop 🎙️
 
