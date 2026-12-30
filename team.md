@@ -9,6 +9,7 @@ The team follows the architecture. Each role is one speciality, and each instanc
 | 📐 system-architect | otium, research |
 | 🧔 devops-engineer-1 | dotfiles, `host/` in platform |
 | 🧔 devops-engineer-2 | homecloud |
+| 🛜 network-engineer-1 | `router/` in homecloud |
 | 🛠️ os-engineer-1 | rom, launcher3 |
 | ⚙️ backend-engineer-1 | platform |
 | 🤖 android-engineer-1 | setup, ntfy-android |
@@ -33,6 +34,7 @@ At most five agents run at once: the system-architect and four others. When one 
 | 1 | 🧔 devops-engineer-1 | — | the build host runs NixOS, and every pipeline is green on it |
 | 1 | 🧔 devops-engineer-2 | — | the homecloud image passes its NixOS test in a VM · phone sign-up |
 | 1 | 🧠 ml-engineer-1 | — | the redactor: planted personal data never reaches a provider, on a home server with no GPU · then routing and evals |
+| 2 | 🛜 network-engineer-1 | — | the ASUS BT8 image, tested on a virtual router with settings from the home server · then what OpenWrt still needs for the Flint 3 |
 | 2 | 🛠️ os-engineer-1 | — | signed Pixel 8 builds with updates over the air and KernelSU · then the overnight run for every other device |
 | 3 | 🤖 android-engineer-1 | homecloud's sign-up endpoint | phone sign-up in the first-boot wizard |
 | 4 | ⚙️ backend-engineer-1 | a signed release to deliver: the homecloud image or the phone ROM | the update server with staged rollouts and the device list · then the order station, once the server image, router image, signed ROM and USB pairing exist and we have the real devices |
@@ -48,7 +50,7 @@ product-manager-1, graphic-designer-1 and industrial-designer-1 work with the ow
 
 ## Rules
 
-- One owner per repo, except `e2e/` and `host/` in platform.
+- One owner per repo, except `e2e/` and `host/` in platform, and `router/` in homecloud.
 - Peers message each other's sessions directly about the contract they share, like devops-engineer-2 and android-engineer-1 on sign-up. The system-architect steps in only when a contract changes.
 - A message for an instance that isn't running goes to the system-architect.
 - A second instance of a speciality takes a slot only when its first instance is the bottleneck.

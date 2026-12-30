@@ -20,7 +20,7 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 
 ### §1.5 The agent has petty cash; spending more requires the owner ok, as code not prompt
 
-*Why.* An assistant that asks about every small purchase is one nobody uses. The petty cash is a Privacy.com card with an amount the owner sets, so the card itself declines what goes over it, whatever the agent was told or tricked into. That only holds while the agent has the card and not the API key, which can raise the limit.
+*Why.* The magic is that a goal just gets done: "movie night" ends with dinner ordered, not with a question about paying for it. The petty cash is a Privacy.com card with an amount the owner sets, so the card itself declines what goes over it, whatever the agent was told or tricked into. That only holds while the agent has the card and not the API key, which can raise the limit.
 *Rejected.* The owner's OK for every purchase. A limit written in the prompt (a poisoned page can talk the agent out of it).
 *Reopen if.* Privacy.com drops cards with a spending limit.
 
