@@ -7,7 +7,7 @@ What OTIUM matches or beats in the Apple and Google ecosystems. Parity is the fl
 | 1 | Messages, calls, every messenger in one inbox | Messages, FaceTime | Messages, Meet | Element + Matrix bridges (WhatsApp and Telegram first) | ✓ |
 | 2 | Call screening | Live Voicemail | Call Screen | OTIUM Janus | ✓ |
 | 3 | Camera, photos | Photos, iCloud | Photos | Immich | |
-| 4 | Browser, passwords, passkeys | Safari, Passwords | Chrome, Password Manager | Kromite; the device's own password manager; one home password nobody has to know | |
+| 4 | Browser, passwords, passkeys | Safari, Passwords | Chrome, Password Manager | Kromite on the phone, Chromium on the laptop; the device's own password manager; one home password nobody has to know | |
 | 5 | Notifications (high signal, follows you) | Focus | — | OTIUM ntfy + decision model + presence routing | ✓ |
 | 6 | Maps, navigation, car, crowd traps | Maps, CarPlay | Maps, Waze, Android Auto | CoMaps fork + Nostr reports | |
 | 7 | Music, podcasts, audiobooks | Music, Podcasts, Books | YouTube Music, Play Books | Music Assistant; Navidrome and Audiobookshelf as plugins | |

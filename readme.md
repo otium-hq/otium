@@ -308,7 +308,7 @@ flowchart LR
     end
 
     subgraph laptop
-        laptop_browser["Kromite"]
+        laptop_browser["Chromium"]
     end
 
     subgraph home_server
@@ -317,7 +317,7 @@ flowchart LR
 
     you -- browse --> phone_browser
     you -- browse --> laptop_browser
-    mercury -- "with you, through OpenClaw's extension" --> laptop_browser
+    mercury -- "with you, in the tabs you share, through OpenClaw's extension" --> laptop_browser
     mercury -- "errands, out of sight" --> openclaw_browser
 ```
 
