@@ -475,9 +475,14 @@ sequenceDiagram
     mercury ->> owner: shall I set up your backup? about $7 per TB a month, by itself,<br>or a USB drive you keep elsewhere
     owner ->> mercury: yes
     mercury ->> vulcan: hand off: the backup and recovery plan
-    vulcan ->> destination: opens the sign-up in the home's browser
-    owner ->> destination: takes over for the password and the card
-    vulcan ->> home_server: the storage key, or the drive that's plugged in
+    alt online
+        vulcan ->> owner: the link to the sign-up
+        owner ->> destination: on your own phone: account, card, master key
+        owner ->> home_server: type the master key into the home, never into the chat
+        home_server ->> destination: make the storage and a key that can't delete for good,<br>then forget the master key
+    else USB drive
+        owner ->> home_server: plug it in
+    end
     home_server ->> destination: first backup, read a file back
     home_server ->> owner: chat: backups go here now, again if that ever changes
     home_server ->> owner: recovery sheet: the phone keeps it, save a second copy<br>in a password manager or with someone you trust
@@ -500,7 +505,9 @@ sequenceDiagram
 ```
 
 > history: 24 hourly, 30 daily, weekly for a year <br>
-> the storage service keeps deleted copies for 30 days, so nobody who gets the key can wipe the backup <br>
+> the storage service keeps deleted copies for 30 days, and the home's key can't shorten that <br>
+> never signed in to in the home's browser: from there an agent could close the account <br>
+> a drive that stays plugged in doesn't have this protection <br>
 > without the sheet and the phone, nobody can open the backup, us included
 
 ### Plugins 🧱
