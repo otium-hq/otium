@@ -18,7 +18,7 @@ The team follows the architecture. Each role is one speciality, and each instanc
 | ⚙️ backend-engineer-2 | pay-server, wger, openscale-sync, epub-audiobook, hastty |
 | 🤖 android-engineer-2 | pay-client, watch, tv-launcher, catima, openclaw-android |
 | 💬 prompt-engineer-1 | agents, openclaw-designer |
-| 🌐 website-developer-1 | website |
+| 🛒 ecommerce-engineer-1 | website |
 | 🖥️ frontend-engineer-1 | wger-react |
 | 🧭 product-manager-1 | the vision and the website's copy |
 | 🎨 graphic-designer-1 | brand, the website's visuals |
@@ -41,7 +41,7 @@ At most five agents run at once: the system-architect and four others. When one 
 | 6 | 🧪 qa-engineer-1 | a home that boots from the image | the plug-in and update sequences as nightly tests |
 | 7 | 💬 prompt-engineer-1 | the redactor, and OpenClaw on the home server | the agents' workspaces in the image · then each agent's skills |
 | 8 | ⚙️ backend-engineer-2 | a free slot | body on the server |
-| 9 | 🌐 website-developer-1 | a free slot | the order form and the downloads page |
+| 9 | 🛒 ecommerce-engineer-1 | a free slot | a reusable Medusa template · then the shop: order, accounts and payment · then the downloads page |
 | 10 | 🤖 android-engineer-2 | phone sign-up | the watch and the TV on the signed-in phone |
 | 11 | 🖥️ frontend-engineer-1 | wger's body screens | polish them in wger-react |
 | 12 | ⚙️ backend-engineer-2, 🤖 android-engineer-2 | everything the owner uses every day | tap to pay |
