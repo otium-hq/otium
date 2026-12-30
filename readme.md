@@ -337,7 +337,7 @@ flowchart LR
     mercury -- "root, no questions" --> phone
     mercury -- "hand over" --> vulcan
     vulcan -- "root, no questions" --> home_server
-    mercury -- "spending: only after your yes" --> shops
+    mercury -- "petty cash: no questions. more: only after your yes" --> shops
     strangers -- call --> janus["janus: no tools"]
     janus -- report --> mercury
 ```
@@ -405,7 +405,8 @@ sequenceDiagram
 
 > Use SOUL.md and USER.md openclaw conventions<br>
 > what you choose makes more things obvious over time <br>
-> the first time a kind of task spends money or sends something in your name, the assistant asks; after "always do this" it just does it, except with money: that needs the owner's OK every time
+> the first time a kind of task sends something in your name, the assistant asks; after "always do this" it just does it <br>
+> petty cash: a Privacy.com card with an amount you set, which the assistant spends without asking; anything beyond it needs your OK every time
 
 ### Moving in 📦
 
