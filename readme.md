@@ -231,15 +231,17 @@ sequenceDiagram
 
     Note over user,phone: router
     user ->> router: plug in
-    router ->> router: forward 80/443 to the home server
+
+    Note over user,phone: home server
+    user ->> home_server: plug in, with a cable to the router
+    home_server ->> home_server: NixOS boots, each service makes its own secrets
+    home_server ->> router: are you an OTIUM router?
+    router -->> home_server: yes, and nobody has claimed me
+    home_server ->> router: claim it: a random password that stays on the home server
+    home_server ->> router: this home's Wi-Fi and settings, 80/443 go to the home server
     alt CGNAT
         home_server ->> home_server: a public IPv4 from the provider, else a WireGuard relay that ends here
     end
-
-    Note over user,phone: home server
-    user ->> home_server: plug in
-    home_server ->> home_server: NixOS boots, each service makes its own secrets
-    home_server ->> router: this home's Wi-Fi and settings
     home_server ->> namecheap: here is my address (DDNS)
     home_server ->> lets_encrypt: a certificate per SERVICE.DOMAIN
     opt AI server
@@ -265,6 +267,8 @@ sequenceDiagram
 ```
 
 > the user only waits: certificates and app installs take a few minutes <br>
+> every router of a model ships with the same image, Wi-Fi off, and can be claimed over the cable without a password; a factory reset makes it claimable again <br>
+> the home server signs in only to a router that says it's ours, never to somebody else's <br>
 > nobody has to know the password: the phone shows it behind the fingerprint, for signing in on a laptop <br>
 > a PIN is required, because the fingerprint needs one <br>
 > the cover shows no secrets, lifts for calls and emergencies, and has its own Stop button; it says "Your password stays in your home. We never see it." <br>
