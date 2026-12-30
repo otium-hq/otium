@@ -195,8 +195,8 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* The owner chooses one (weak or reused, and one more step). Vaultwarden (one more app to learn; phones and browsers already do this). Single sign-on (not every app supports it; later).
 *Reopen if.* Every app in the home supports single sign-on.
 
-### §30. The browser is open source without a business behind it: we help Cromite instead of shipping Brave
+### §30. We build on projects whose income doesn't depend on the people using them, and help the ones that fall behind
 
-*Why.* Brave earns from ads and crypto, and we'd be switching those off in every release. Cromite is Chromium without any of that, but falls behind on updates. That's work we can help with, for everyone who uses it. Until it keeps up: Fennec on the phone, Chromium on the laptop.
-*Rejected.* Brave (above). Our own fork (we'd carry every Chromium update alone). Fennec for good (OpenClaw's extension needs Chromium).
-*Reopen if.* Our trial shows the updates cost too much, or Cromite doesn't want the help.
+*Why.* A project that earns from ads, crypto or data puts that into the product, and we'd be switching it off in every release until they stop letting us. A project that's only short of hands can be helped, and everyone who uses it gains. A company behind a project is fine if it sells support, hosting or hardware. Example: the browser. Brave earns from ads and crypto; Cromite is Chromium without that, but falls behind on updates, so we help it. When two choices are equal, the one that's the same on phone and laptop wins.
+*Rejected.* The most polished app, whoever pays for it (Brave with everything switched off). Our own fork of whatever falls behind (§9). Waiting until somebody else fixes it.
+*Reopen if.* Helping one project costs us more than the app is worth to the owner, or it doesn't want the help.

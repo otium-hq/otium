@@ -33,15 +33,16 @@ At most five agents run at once: the system-architect and four others. When one 
 | 1 | 🧔 devops-engineer-1 | — | the build host runs NixOS, and every pipeline is green on it |
 | 1 | 🧔 devops-engineer-2 | — | the homecloud image passes its NixOS test in a VM · phone sign-up |
 | 1 | 🧠 ml-engineer-1 | — | the redactor: planted personal data never reaches a provider, on a home server with no GPU · then routing and evals |
-| 2 | 🛠️ os-engineer-1 | — | signed Fairphone builds with updates over the air and KernelSU · then the overnight run for every other device |
+| 2 | 🛠️ os-engineer-1 | — | signed Pixel 8 builds with updates over the air and KernelSU · then the overnight run for every other device |
 | 3 | 🤖 android-engineer-1 | homecloud's sign-up endpoint | phone sign-up in the first-boot wizard |
 | 4 | ⚙️ backend-engineer-1 | a signed release to deliver: the homecloud image or the phone ROM | the update server with staged rollouts and the device list · then the order station, once the server image, router image, signed ROM and USB pairing exist and we have the real devices |
 | 6 | 🧪 qa-engineer-1 | a home that boots from the image | the plug-in and update sequences as nightly tests |
 | 7 | 💬 prompt-engineer-1 | the redactor, and OpenClaw on the home server | the agents' workspaces in the image · then each agent's skills |
-| 8 | ⚙️ backend-engineer-2 | a free slot | pay and body on the server |
+| 8 | ⚙️ backend-engineer-2 | a free slot | body on the server |
 | 9 | 🌐 website-developer-1 | a free slot | the order form and the downloads page |
-| 10 | 🤖 android-engineer-2 | phone sign-up | pay, the watch and the TV on the signed-in phone |
+| 10 | 🤖 android-engineer-2 | phone sign-up | the watch and the TV on the signed-in phone |
 | 11 | 🖥️ frontend-engineer-1 | wger's body screens | polish them in wger-react |
+| 12 | ⚙️ backend-engineer-2, 🤖 android-engineer-2 | everything the owner uses every day | tap to pay |
 
 product-manager-1, graphic-designer-1 and industrial-designer-1 work with the owner through handoffs, outside the five, when the owner has the attention. industrial-designer-1 waits on the owner's prototype prints.
 
