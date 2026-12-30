@@ -304,11 +304,11 @@ flowchart LR
     mercury
 
     subgraph phone
-        phone_browser["Fennec, later Cromite"]
+        phone_browser["Kromite"]
     end
 
     subgraph laptop
-        laptop_browser["Chromium, later Cromite"]
+        laptop_browser["Kromite"]
     end
 
     subgraph home_server
