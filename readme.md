@@ -40,7 +40,7 @@ flowchart LR
     openclaw_android --> rom
     brand --> rom
 
-    brand --> store
+    brand --> shop
     brand --> dotfiles
     brand --> parts
 
@@ -190,17 +190,17 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     actor user
-    participant store
+    participant shop
     participant us
     participant namecheap
     participant devices
 
-    user ->> store: search for a name
-    store ->> namecheap: api: available? price?
-    namecheap -->> store: yes, $__
-    user ->> store: pick hardware + that name, internet provider + plan, pay once
-    store ->> user: your login: joe (from the first name, permanent, but the name people see can change anytime)
-    store ->> us: new order
+    user ->> shop: search for a name
+    shop ->> namecheap: api: available? price?
+    namecheap -->> shop: yes, $__
+    user ->> shop: pick hardware + that name, internet provider + plan, pay once
+    shop ->> user: your login: joe (from the first name, permanent, but the name people see can change anytime)
+    shop ->> us: new order
     us ->> namecheap: api: make their account (their real details)
     us ->> namecheap: api: buy the name
     us ->> namecheap: browser agent: DDNS on, read the password
@@ -670,7 +670,7 @@ sequenceDiagram
 - `homecloud` ☁️ — the home cloud: the home server's NixOS image and the router's settings
 - `model-router` 🧭 — picks the model, logs every attempt
 - `platform` 🏗️ — our build host and delivery (S3 + CloudFront)
-- `store` 🛒 — otium.run: the vision and the shop, made from the `typescript-ecommerce-medusa` template
+- `shop` 🛒 — otium.run: the vision and what you can buy, made from the `typescript-ecommerce-medusa` template
 - `parts` 🪑 — everything we make or finish ourselves: walnut tiles, the server's painted case, the TV streamer's case, the speaker base, the phone case
 - `rom` 📱 — Otium mobile OS: LineageOS + microG fork
 - `dotfiles` 🐚 — laptop
