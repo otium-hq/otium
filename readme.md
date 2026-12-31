@@ -709,7 +709,7 @@ sequenceDiagram
 - `model-router` 🧭 — picks the model, logs every attempt
 - `platform` 🏗️ — our build host and delivery (S3 + CloudFront)
 - `shop` 🛒 — otium.run: the vision and what you can buy, made from the `typescript-ecommerce-medusa` template
-- `parts` 🪑 — everything we make or finish ourselves: walnut tiles, the server's painted case, the TV streamer's case, the speaker base, the phone case
+- `parts` 🪑 — everything we make or finish ourselves: walnut tiles, the server's painted case, the TV streamer's case, the speaker base, the case and the stand that come with every phone
 - `rom` 📱 — Otium mobile OS: LineageOS + microG fork
 - `dotfiles` 🐚 — laptop
 - `agents` 🦞 — OpenClaw agent workspaces + skills
