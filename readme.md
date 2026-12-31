@@ -383,6 +383,7 @@ flowchart LR
     janus -- report --> mercury
 ```
 
+> after a call to 911, every call rings through for 24 hours, on Do Not Disturb too: no screening, no forwarding to Janus. The phone's code sees to it, not Janus's prompt: a dispatcher may call back from any number <br>
 > if a change breaks the home: NixOS goes back to the version before, data comes from the backup <br>
 > why no guards in between: [ADR §8](system_adr.md)
 
