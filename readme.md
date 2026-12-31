@@ -725,8 +725,9 @@ sequenceDiagram
 - `wger` — workout and body metrics
 - `catima` — loyalty cards, plus the pay wallet
 - `hastty` — Home Assistant dashboards in the terminal
+- `openscale` — reads the scale by itself, with the phone's screen off
 
 ### Forks we carry until upstream merges our change
 
 - `wger-react` — wger's web UI: body composition metric types
-- `openscale-sync` — goal: the phone sends every scale and blood pressure cuff reading to wger, not just weight
+- `openscale-sync` — goal: the phone sends every reading of the scale (from `openscale`) and of the blood pressure cuff to wger, not just weight
