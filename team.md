@@ -18,10 +18,10 @@ The team follows the architecture. Each role is one speciality, and each instanc
 | ⚙️ backend-engineer-2 | pay-server, wger, openscale-sync, epub-audiobook, hastty |
 | 🤖 android-engineer-2 | pay-client, watch, tv-launcher, catima, openclaw-android |
 | 💬 prompt-engineer-1 | agents, openclaw-designer |
-| 🛒 ecommerce-engineer-1 | website |
+| 🛒 ecommerce-engineer-1 | store |
 | 🖥️ frontend-engineer-1 | wger-react |
-| 🧭 product-manager-1 | the vision and the website's copy |
-| 🎨 graphic-designer-1 | brand, the website's visuals |
+| 🧭 product-manager-1 | the vision and the store's copy |
+| 🎨 graphic-designer-1 | brand, the store's visuals |
 | 🪑 industrial-designer-1 | parts: shape, look, order files |
 | 🔩 mechanical-engineer-1 | parts: heat, airflow, strength, fit |
 
