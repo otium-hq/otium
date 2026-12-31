@@ -301,6 +301,42 @@ sequenceDiagram
 > one chat, two ways in: long tasks go on when the app is closed <br>
 > English and Spanish, typed or spoken; a spoken question gets a spoken answer
 
+### Chat keys 🔑
+
+```mermaid
+sequenceDiagram
+    actor user
+    participant phone
+    participant home_server
+    participant synapse
+    participant agent
+
+    Note over user,agent: once, at sign-up
+    home_server ->> synapse: the user's chat keys, locked with the home password
+    agent ->> synapse: its own keys, locked with a key only the home has
+    synapse -->> phone: the locked keys
+    phone ->> phone: setup enters the home password in Element, Mercury's app gets it too
+
+    Note over user,agent: every message
+    phone ->> synapse: encrypted
+    synapse ->> agent: encrypted, and only the agent can read it
+    agent ->> synapse: the answer, encrypted
+    synapse ->> phone: encrypted
+
+    Note over user,agent: a laptop
+    user ->> synapse: sign in, then the home password once more: the old chats are back
+
+    Note over user,agent: a new home password
+    home_server ->> synapse: the same keys, locked with the new password
+
+    Note over user,agent: after a power cut, a restore or an undone update
+    agent ->> synapse: sign in as a new device, unlock the keys, go on
+```
+
+> every chat is encrypted, also the home's own messages, which come without OpenClaw <br>
+> old keys are never used again after a power cut or a restore: the phones have moved on, and couldn't read the answers <br>
+> whoever gets into the home server can read along, because the agents' keys are there; an outside model sees what the agent asks it
+
 ### Browsing 🌐
 
 ```mermaid

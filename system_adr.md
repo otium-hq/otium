@@ -42,11 +42,11 @@ Each entry: the decision as its title, then *Why*, *Rejected*, *Reopen if*.
 *Rejected.* Play Store (needs a Google account). Aurora Store (anonymous Play access, against Google's terms, breaks often).
 *Reopen if.* f-droid.org won't take our apps: then only our repo.
 
-### §5. You talk to the agents in Element, over our own Synapse; engineer sessions working as a coding team use the OpenClaw app
+### §5. You talk to the agents in Element, over our own Synapse, end-to-end encrypted; engineer sessions working as a coding team use the OpenClaw app
 
-*Why.* Matrix is open and self-hosted, and bridges other messengers into one inbox. End-to-end encryption is off: the agents are in nearly every chat, so its keys would sit on the same server as the messages, and it costs people recovery keys, verification prompts and lost history. Messages still travel over HTTPS. The chat app must never ask anyone to set up or verify encryption. The OpenClaw app is for engineering sessions: it has the best UX for interactive coding.
-*Rejected.* End-to-end encryption on by default (a lost recovery key loses the chats). Signal (no self-hosted server for bots). SMS. Our own chat app.
-*Reopen if.* The bridges stop working for the messengers people use, or people in one home want chats the server can't read.
+*Why.* Matrix is open and self-hosted, and bridges other messengers into one inbox. Every chat is encrypted, because that's what Element expects and what people expect from a home they own. The home password opens a person's chat keys, so nobody has a recovery key to look after: the home makes the keys, setup opens them on the phone, and a new home password locks them anew. It keeps the messages from whoever gets the database, a backup or the traffic. It doesn't keep them from whoever gets into the home server, because the agents' keys are there. The OpenClaw app is for engineering sessions: it has the best UX for interactive coding.
+*Rejected.* No encryption (Element shows "Not encrypted" in every chat, and keeping it off takes workarounds in the front door). A recovery key of its own (one more thing to keep, and losing it loses the chats). Signal (no self-hosted server for bots). SMS. Our own chat app.
+*Reopen if.* The bridges stop working for the messengers people use, or an agent can't get its keys back by itself after a power cut.
 
 ### §6. A hosted model does the heavy thinking
 
