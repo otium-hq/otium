@@ -255,7 +255,7 @@ sequenceDiagram
     home_server ->> home_server: make one password, and the owner's account in every service with it
     user ->> phone: meanwhile: PIN, fingerprint
     home_server -->> phone: every app's sign-in, gateway pairing
-    phone ->> user: one list of every app: waiting, in progress, done
+    phone ->> user: one list of every app, by the name people know (Browser, Mail, Photos): waiting, in progress, done
     loop each app
         phone ->> phone: setup installs it and signs it in, under the cover
     end
@@ -263,10 +263,11 @@ sequenceDiagram
     phone ->> phone: root for the phone's node and the owner
     home_server -->> phone: the same OpenClaw version it runs, signed
     phone ->> home_server: the node joins the gateway, ntfy push on
-    home_server ->> user: Mercury says hello in Element
+    home_server ->> user: Mercury says hello in the sheet on the home screen, and they talk right there
 ```
 
 > the user only waits: certificates and app installs take a few minutes <br>
+> the parts nobody opens (push, calendar sync, the phone's node) are one line in the list: "Connecting to your home" <br>
 > every router of a model ships with the same image, Wi-Fi off, and can be claimed over the cable without a password; a factory reset makes it claimable again <br>
 > the home server signs in only to a router that says it's ours, never to somebody else's <br>
 > nobody has to know the password: the phone shows it behind the fingerprint, for signing in on a laptop <br>
