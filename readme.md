@@ -54,7 +54,6 @@ flowchart LR
     subgraph agent_apps
         openclaw_designer
         wger
-        epub_audiobook
     end
 
     subgraph phone_apps
@@ -723,7 +722,6 @@ sequenceDiagram
 
 - `launcher3` — LineageOS launcher
 - `wger` — workout and body metrics
-- `epub-audiobook` — epub to audiobook
 - `catima` — loyalty cards, plus the pay wallet
 - `hastty` — Home Assistant dashboards in the terminal
 
