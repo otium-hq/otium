@@ -334,6 +334,7 @@ sequenceDiagram
 ```
 
 > every chat is encrypted, also the home's own messages, which come without OpenClaw <br>
+> whoever makes a key of their own in Element keeps it: the home never replaces a person's keys, it only says that a new phone will ask for that one <br>
 > old keys are never used again after a power cut or a restore: the phones have moved on, and couldn't read the answers <br>
 > whoever gets into the home server can read along, because the agents' keys are there; an outside model sees what the agent asks it
 
